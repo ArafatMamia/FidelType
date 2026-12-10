@@ -152,7 +152,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface antialiased">
-  <div class="min-h-[1024px] flex flex-col">
+  <div class="min-h-screen flex flex-col">
 
 <!-- Shared Top App Shell -->
     <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
@@ -166,24 +166,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
 
         <nav aria-label="Primary workspaces" class="hidden md:flex items-center p-1 rounded-md bg-light-surface-container border border-light-outline-variant gap-1" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
-          <a href="../typing-lesson.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          <a href="../index.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
             <span data-design-text-token="label-lg">Course Map</span>
-          </a>
-          
-          <a href="../timed-speed-test/TimedSpeedTest.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="../timed-speed-test/TimedSpeedTest.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
             <span data-design-text-token="label-lg">Speed Test</span>
-          </a>
-          <a href="../typing-games/TypingGames.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-body text-label-lg transition-colors duration-keystroke">
+          </a><a href="../typing-games/TypingGames.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-body text-label-lg transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_esports</span>
             <span data-design-text-token="label-lg">Games</span>
-          </a>
-          <a href="../keyboard-layout-guide/KeyboardLayoutGuide.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="../keyboard-layout-guide/KeyboardLayoutGuide.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
             <span data-design-text-token="label-lg">Keyboard Guide</span>
-          </a>
-        </nav>
+          </a></nav>
 
         <div class="flex items-center gap-gutter-sm">
           <div role="tablist" aria-label="Keyboard input method" class="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
@@ -218,7 +213,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-mono text-mono-md text-light-on-surface-variant">Level: <b id="wt-level" class="text-light-on-surface">1</b></span>
           <span class="font-mono text-mono-md text-light-on-surface-variant">Lives: <b id="wt-lives" class="text-light-secondary">♥♥♥</b></span>
           <span class="font-mono text-mono-md text-light-on-surface-variant">Time: <b id="wt-time" class="text-light-error">30:00</b></span>
-          <button id="wt-toggle" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-keystroke">Start</button>
+                     <button id="wt-toggle" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-keystroke">Start</button>
+           <button id="wt-restart" type="button" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container transition-colors duration-keystroke">Restart</button>
         </div>
       </section>
 

@@ -28,16 +28,28 @@ export default function BubblesPage() {
             Type the GeezIME key sequence before a bubble reaches the bottom line.
           </p>
         </div>
-        <button
-          id="game-toggle-btn"
-          type="button"
-          className="inline-flex items-center gap-gutter-xs px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-keystroke"
-        >
-          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-            play_arrow
-          </span>
-          <span>Start Game</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-gutter-sm">
+          <button
+            id="game-toggle-btn"
+            type="button"
+            className="inline-flex items-center gap-gutter-xs px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-keystroke"
+          >
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              play_arrow
+            </span>
+            <span>Start Game</span>
+          </button>
+          <button
+            id="game-restart-btn"
+            type="button"
+            className="inline-flex items-center gap-gutter-xs px-gutter-lg py-2 rounded border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-keystroke"
+          >
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              restart_alt
+            </span>
+            <span>Restart</span>
+          </button>
+        </div>
       </section>
 
       <section id="bubbles-root" className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">

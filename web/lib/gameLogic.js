@@ -40,6 +40,7 @@ import GEEZ from './geez';
   // ---------- Bubbles (ፊደል አረፋ) ----------
   function initBubbles() {
     const toggleBtn = byId('game-toggle-btn');
+    const restartBtn = byId('game-restart-btn');
     const field = byId('bubble-field');
     const PLAY = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span><span data-design-text-token="label-lg">Start Game</span>';
     const PAUSE = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span><span data-design-text-token="label-lg">Pause Game</span>';
@@ -129,7 +130,9 @@ import GEEZ from './geez';
     }
 
     function onToggle() { if (running) stop(null); else start(); }
+    function onRestart() { stop(null); start(); }
     if (toggleBtn) toggleBtn.addEventListener('click', onToggle);
+    if (restartBtn) restartBtn.addEventListener('click', onRestart);
     function onKey(e) {
       if (!running || isModifier(e.key)) return;
       if (e.key === 'Backspace') {
@@ -162,6 +165,7 @@ import GEEZ from './geez';
       stop(null);
       document.removeEventListener('keydown', onKey);
       if (toggleBtn) toggleBtn.removeEventListener('click', onToggle);
+      if (restartBtn) restartBtn.removeEventListener('click', onRestart);
     };
   }
 
@@ -170,6 +174,7 @@ import GEEZ from './geez';
     const MAX = 3; // words on screen at the same time
     const field = byId('wt-field');
     const toggle = byId('wt-toggle');
+    const restart = byId('wt-restart');
     const state = { running: false, score: 0, level: 1, lives: 3, time: GAME_SECONDS, timer: null, move: null, lastTick: 0, items: [], nextSpawn: 0, startAt: 0 };
 
     function update() {
@@ -272,7 +277,9 @@ import GEEZ from './geez';
     }
 
     function onToggle() { if (state.running) stop(null); else start(); }
+    function onRestart() { stop(null); start(); }
     if (toggle) toggle.addEventListener('click', onToggle);
+    if (restart) restart.addEventListener('click', onRestart);
     function onKey(e) {
       if (!state.running || isModifier(e.key)) return;
       if (e.key === 'Backspace') {
@@ -305,6 +312,7 @@ import GEEZ from './geez';
       stop(null);
       document.removeEventListener('keydown', onKey);
       if (toggle) toggle.removeEventListener('click', onToggle);
+      if (restart) restart.removeEventListener('click', onRestart);
     };
   }
 
@@ -313,6 +321,7 @@ import GEEZ from './geez';
     const MAX = 4; // clouds on screen at the same time
     const sky = byId('cd-sky');
     const toggle = byId('cd-toggle');
+    const restart = byId('cd-restart');
     const state = { running: false, score: 0, level: 1, lives: 3, time: GAME_SECONDS, timer: null, move: null, lastTick: 0, items: [], active: null, hits: 0, tries: 0, nextSpawn: 0, startAt: 0 };
 
     function update() {
@@ -418,7 +427,9 @@ import GEEZ from './geez';
     }
 
     function onToggle() { if (state.running) stop(null); else start(); }
+    function onRestart() { stop(null); start(); }
     if (toggle) toggle.addEventListener('click', onToggle);
+    if (restart) restart.addEventListener('click', onRestart);
     function onKey(e) {
       if (!state.running || isModifier(e.key)) return;
       if (e.key === 'Backspace') {
@@ -458,6 +469,7 @@ import GEEZ from './geez';
       stop(null);
       document.removeEventListener('keydown', onKey);
       if (toggle) toggle.removeEventListener('click', onToggle);
+      if (restart) restart.removeEventListener('click', onRestart);
     };
   }
 

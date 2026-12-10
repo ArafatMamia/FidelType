@@ -37,6 +37,9 @@ export default function CloudsPage() {
           <button id="cd-toggle" type="button" className="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-keystroke">
             Start
           </button>
+          <button id="cd-restart" type="button" className="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container transition-colors duration-keystroke">
+            Restart
+          </button>
         </div>
       </section>
 

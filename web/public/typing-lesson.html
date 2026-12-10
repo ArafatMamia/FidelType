@@ -153,7 +153,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Shared Top App Shell -->
     <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
@@ -172,21 +172,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../index.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
             <span data-design-text-token="label-lg">Course Map</span>
-          </a>
-          
-          <a href="../timed-speed-test/TimedSpeedTest.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="../timed-speed-test/TimedSpeedTest.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
             <span data-design-text-token="label-lg">Speed Test</span>
-          </a>
-          <a href="../typing-games/TypingGames.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="../typing-games/TypingGames.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_esports</span>
             <span data-design-text-token="label-lg">Games</span>
-          </a>
-          <a href="../keyboard-layout-guide/KeyboardLayoutGuide.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="../keyboard-layout-guide/KeyboardLayoutGuide.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
             <span data-design-text-token="label-lg">Keyboard Guide</span>
-          </a>
-        </nav>
+          </a></nav>
 
         <!-- Right Controls: Input Method Switcher + Streak -->
         <div class="flex items-center gap-gutter-sm">

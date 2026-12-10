@@ -152,7 +152,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Shared Top App Shell -->
     <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
@@ -169,21 +169,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="./" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-body text-label-lg transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
             <span data-design-text-token="label-lg">Course Map</span>
-          </a>
-          
-          <a href="timed-speed-test/TimedSpeedTest.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="timed-speed-test/TimedSpeedTest.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
             <span data-design-text-token="label-lg">Speed Test</span>
-          </a>
-          <a href="typing-games/TypingGames.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="typing-games/TypingGames.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_esports</span>
             <span data-design-text-token="label-lg">Games</span>
-          </a>
-          <a href="keyboard-layout-guide/KeyboardLayoutGuide.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="keyboard-layout-guide/KeyboardLayoutGuide.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
             <span data-design-text-token="label-lg">Keyboard Guide</span>
-          </a>
-        </nav>
+          </a></nav>
 
         <div class="flex items-center gap-gutter-sm">
           <div role="tablist" aria-label="Keyboard input method" class="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
@@ -234,19 +229,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 class="font-headline text-headline-md text-light-on-surface">Foundations — Stages 1–4</h2>
         </div>
 
-        <!-- Stage 1: same look as the other stages; opens to show its 9 lessons inside -->
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
-            <button type="button" id="stage1Toggle" aria-expanded="false" aria-controls="stage1Lessons" onclick="toggleStage1()" class="text-left flex flex-col gap-1 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
-              <span class="font-mono text-mono-md text-light-on-surface-variant flex items-center justify-between gap-gutter-xs pointer-events-none">
-                <span>Stage 1 · Active · 9 lessons</span>
-                <span id="stage1Chevron" class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
-              </span>
-              <h2 class="font-headline text-title-md text-light-on-surface pointer-events-none">Single Letters</h2>
-              <p class="font-body text-body-md text-light-on-surface-variant pointer-events-none">Individual Fidel keys &amp; finger reach</p>
-            </button>
+        <!-- Stages 1 to 4 in one row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- Stage 1 -->
+          <button type="button" id="stage1Toggle" aria-expanded="false" aria-controls="stage1Lessons" onclick="toggleStage1()" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="font-mono text-mono-md text-light-on-surface-variant flex items-center justify-between gap-gutter-xs pointer-events-none">
+              <span>Stage 1 &middot; Active &middot; 9 lessons</span>
+              <span id="stage1Chevron" class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </span>
+            <h2 class="font-headline text-title-md text-light-on-surface pointer-events-none">Single Letters</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant pointer-events-none">Individual Fidel keys &amp; finger reach</p>
+          </button>
 
-            <div id="stage1Lessons" class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between flex-wrap gap-gutter-sm">
+          <!-- Stage 2 -->
+          <button type="button" id="stage2Toggle" aria-expanded="false" aria-controls="stage2Lessons" onclick="toggleStage2()" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="font-mono text-mono-md text-light-on-surface-variant flex items-center justify-between gap-gutter-xs pointer-events-none">
+              <span>Stage 2 &middot; Active &middot; 9 lessons</span>
+              <span id="stage2Chevron" class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </span>
+            <h2 class="font-headline text-title-md text-light-on-surface pointer-events-none">7-Order Syllables</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant pointer-events-none">Consonant + vowel combinations</p>
+          </button>
+
+          <!-- Stage 3 -->
+          <a href="words.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors">
+            <span class="font-mono text-mono-md text-light-on-surface-variant">Stage 3</span>
+            <h2 class="font-headline text-title-md text-light-on-surface">Short Words</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Beginner, Intermediate and Advanced word sets</p>
+          </a>
+
+          <!-- Stage 4 -->
+          <a href="paragraphs.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors">
+            <span class="font-mono text-mono-md text-light-on-surface-variant">Stage 4</span>
+            <h2 class="font-headline text-title-md text-light-on-surface">Paragraphs &amp; Speed</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Fluent sentences &amp; punctuation</p>
+          </a>
+        </div>
+
+        <!-- Expanded lessons for Stage 1 -->
+        <div id="stage1Lessons" class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-md hidden">
+<div class="flex items-center justify-between flex-wrap gap-gutter-sm">
                 <span class="font-label text-label-md text-light-on-surface-variant">Lessons 1 to 9</span>
                 <span class="font-mono text-mono-md tabular-nums text-light-on-surface-variant">9 lessons</span>
               </div>
@@ -369,23 +391,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <a href="lesson-9.html" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low transition-colors duration-keystroke">Start Lesson</a>
             </footer>
           </article>
-            </div>
-                      </div>
-          </div>
+              </div>
+        </div>
 
-        <!-- Stage 2: same look as Stage 1; opens to show its 9 lessons inside -->
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
-            <button type="button" id="stage2Toggle" aria-expanded="false" aria-controls="stage2Lessons" onclick="toggleStage2()" class="text-left flex flex-col gap-1 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
-              <span class="font-mono text-mono-md text-light-on-surface-variant flex items-center justify-between gap-gutter-xs pointer-events-none">
-                <span>Stage 2 · Active · 9 lessons</span>
-                <span id="stage2Chevron" class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
-              </span>
-              <h2 class="font-headline text-title-md text-light-on-surface pointer-events-none">7-Order Syllables</h2>
-              <p class="font-body text-body-md text-light-on-surface-variant pointer-events-none">Consonant + vowel combinations</p>
-            </button>
-
-            <div id="stage2Lessons" class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-md hidden">
-              <div class="flex items-center justify-between flex-wrap gap-gutter-sm">
+<!-- Expanded lessons for Stage 2 -->
+        <div id="stage2Lessons" class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-md hidden">
+<div class="flex items-center justify-between flex-wrap gap-gutter-sm">
                 <span class="font-label text-label-md text-light-on-surface-variant">Lessons 1 to 9</span>
                 <span class="font-mono text-mono-md tabular-nums text-light-on-surface-variant">9 lessons</span>
               </div>
@@ -509,22 +520,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </footer>
           </article>
               </div>
-            </div>
-          </div>
-
-          <!-- Stage 3 -->
-          <a href="words.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors">
-            <span class="font-mono text-mono-md text-light-on-surface-variant">Stage 3</span>
-            <h2 class="font-headline text-title-md text-light-on-surface">Short Words</h2>
-            <p class="font-body text-body-md text-light-on-surface-variant">Beginner, Intermediate and Advanced word sets</p>
-          </a>
-
-          <!-- Stage 4 -->
-          <a href="paragraphs.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors">
-            <span class="font-mono text-mono-md text-light-on-surface-variant">Stage 4</span>
-            <h2 class="font-headline text-title-md text-light-on-surface">Paragraphs &amp; Speed</h2>
-            <p class="font-body text-body-md text-light-on-surface-variant">Fluent sentences &amp; punctuation</p>
-          </a>
+        </div>
       </section>
 
       <!-- Chapter 2 — Everyday Typing -->
