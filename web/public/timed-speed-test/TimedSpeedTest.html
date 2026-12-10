@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timed Speed Test — FidelType</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0B462B',
+        'light-primary': '#00337F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#234B9A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#875200',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFE3BD',
+        'light-on-secondary-container': '#482A00',
+        'light-tertiary': '#5D2900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBC8',
+        'light-on-tertiary-container': '#321300',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#D9DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E7E8EA',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E2EF',
+        'light-on-surface-variant': '#434651',
+        'light-outline': '#747782',
+        'light-outline-variant': '#C4C6D3',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F3',
+        'light-inverse-primary': '#B1C5FF',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C70',
+        'dark-primary-container': '#234B9A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB865',
+        'dark-on-secondary': '#482A00',
+        'dark-secondary-container': '#CB800E',
+        'dark-on-secondary-container': '#2A2A2A',
+        'dark-tertiary': '#FFB68A',
+        'dark-on-tertiary': '#522300',
+        'dark-tertiary-container': '#803B00',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E2E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#282A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E1E2E4',
+        'dark-surface-variant': '#434651',
+        'dark-on-surface-variant': '#C4C6D3',
+        'dark-outline': '#8E909D',
+        'dark-outline-variant': '#434651',
+        'dark-inverse-surface': '#E1E2E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#365BAB',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'keystroke': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'keystroke': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'keystroke': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500;600&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Geist', 'Noto Sans Ethiopic', sans-serif; }
+    .font-ethiopic { font-family: 'Noto Sans Ethiopic', 'Geist', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top App Shell -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../typing-lesson.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-ethiopic text-title-lg font-bold">ፊ</div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">FidelType</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant leading-tight">Amharic Tutor</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary workspaces" class="hidden md:flex items-center p-1 rounded-md bg-light-surface-container border border-light-outline-variant gap-1" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+          <a href="../typing-lesson.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span data-design-text-token="label-lg">Course Map</span>
+          </a>
+          
+          <a href="../timed-speed-test/TimedSpeedTest.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-body text-label-lg transition-colors duration-keystroke">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
+            <span data-design-text-token="label-lg">Speed Test</span>
+          </a>
+          <a href="../typing-games/TypingGames.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_esports</span>
+            <span data-design-text-token="label-lg">Games</span>
+          </a>
+          <a href="../keyboard-layout-guide/KeyboardLayoutGuide.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-lg">Keyboard Guide</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div role="tablist" aria-label="Keyboard input method" class="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <button role="tab" aria-selected="true" class="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md">
+              <span data-design-text-token="label-md">Phonetic</span>
+            </button>
+            <button role="tab" aria-selected="false" class="px-3 py-1 rounded-full text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface">
+              <span data-design-text-token="label-md">Native</span>
+            </button>
+          </div>
+          <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container tabular-nums">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md">7d</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Speed Test Stage -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Controls Bar -->
+      <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Timed Speed Test</h1>
+          <div class="inline-flex items-center p-1 rounded bg-light-surface-container border border-light-outline-variant gap-1" role="group" aria-label="Test duration">
+            <button type="button" data-dur="60" class="dur-btn px-3 py-1 rounded bg-light-surface-container-lowest text-light-primary font-mono text-mono-md">1 min</button>
+            <button type="button" data-dur="180" class="dur-btn px-3 py-1 rounded text-light-on-surface-variant font-mono text-mono-md hover:text-light-on-surface">3 min</button>
+            <button type="button" data-dur="300" class="dur-btn px-3 py-1 rounded text-light-on-surface-variant font-mono text-mono-md hover:text-light-on-surface">5 min</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <select id="passage-select" aria-label="Select Amharic passage" class="max-w-[260px] rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md py-2 pl-3 pr-8 focus:border-light-primary focus:ring-light-primary"></select>
+          <button id="start-test-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-keystroke">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg">Start</span>
+          </button>
+          <button id="pause-test-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-keystroke">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+            <span data-design-text-token="label-lg">Pause</span>
+          </button>
+          <button id="restart-test-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-keystroke">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg">Restart Test</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Telemetry Row -->
+      <section class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md tabular-nums">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Time Remaining</span>
+          <span id="test-timer" data-design-text-token="display-lg" class="font-mono text-display-lg text-light-primary">00:48</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Live Speed</span>
+          <span data-design-text-token="display-lg" class="font-mono text-display-lg text-light-on-surface">41 <span class="text-title-md font-body text-light-on-surface-variant">WPM</span></span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Accuracy</span>
+          <span data-design-text-token="display-lg" class="font-mono text-display-lg text-success">98.1%</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Keystrokes</span>
+          <span data-design-text-token="display-lg" class="font-mono text-display-lg text-light-on-surface">184 <span class="text-title-md font-body text-light-error">/ 3 err</span></span>
+        </div>
+      </section>
+
+      <!-- Passage Typing Stage -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+        <div class="flex items-center justify-between border-b border-light-surface-container pb-gutter-sm">
+          <span id="passage-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">—</span>
+          <span id="passage-progress" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Word 1 of 1</span>
+        </div>
+
+        <p class="font-ethiopic text-headline-md leading-relaxed select-none">
+          <span class="text-success">በኢትዮጵያ ባህል የቡና ሥነ-ሥርዓት የወዳጅነትና የአክብሮት ምልክት ነው። አረንጓዴው ቡና ታጥቦ በብረት ምጣድ ላይ </span><span class="bg-light-surface-variant text-light-primary border-b-2 border-light-primary px-1 rounded-sm">ይቆላል</span><span class="text-light-on-surface">። መልካም መዓዛው ቤቱን ሲሞላ፣ ታዳሚዎች በአንድነት ተሰባስበው ስለ ቀኑ ውሎ ያወራሉ። አቦል፣ ቶና እና በረካ በቅደም ተከተል ይቀርባሉ።</span>
+        </p>
+
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-light-surface-container">
+          <span class="font-body text-body-md text-light-on-surface-variant">Click anywhere on the passage and start typing to continue the clock.</span>
+          <span class="font-mono text-mono-md text-light-secondary tabular-nums">Personal Best: 42 WPM</span>
+        </div>
+      </section>
+
+      <!-- Recent Personal Records -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Recent Speed Test Results</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md tabular-nums">
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+            <div>
+              <p class="font-mono text-title-lg text-light-on-surface">42 WPM</p>
+              <p class="font-body text-label-md text-light-on-surface-variant">1 min · Phonetic</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-success-container text-on-success-container font-mono text-mono-md">98.4%</span>
+          </div>
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+            <div>
+              <p class="font-mono text-title-lg text-light-on-surface">38 WPM</p>
+              <p class="font-body text-label-md text-light-on-surface-variant">3 min · Native</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-success-container text-on-success-container font-mono text-mono-md">96.9%</span>
+          </div>
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+            <div>
+              <p class="font-mono text-title-lg text-light-on-surface">35 WPM</p>
+              <p class="font-body text-label-md text-light-on-surface-variant">5 min · Phonetic</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-light-surface-variant text-light-primary font-mono text-mono-md">95.2%</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+    <script src="../typing-games/geez-map.js"></script>
+    <script src="passages.js"></script>
+    <script>
+    (function () {
+      let KS = []; // filled from the selected passage
+      const passageEl = document.querySelector('section[data-component-id="card-elevated"] p.font-ethiopic');
+      const keymap = window.GEEZ.keymap;
+      const passages = window.PASSAGES;
+      const titleEl = document.getElementById('passage-title');
+      const progressEl = document.getElementById('passage-progress');
+      const selectEl = document.getElementById('passage-select');
+      // Turn a passage into the keystroke list the typing engine uses.
+      function buildKS(text) {
+        return text.split('').map(function (ch) { return { c: ch, k: keymap[ch] || [ch] }; });
+      }
+      function wordCount(text) {
+        const t = text.trim();
+        return t ? t.split(/\s+/).length : 0;
+      }
+      function updateProgress() {
+        if (!progressEl) return;
+        const total = wordCount(KS.map(function (o) { return o.c; }).join(''));
+        const done = wordCount(KS.slice(0, idx).map(function (o) { return o.c; }).join(''));
+        progressEl.textContent = 'Word ' + Math.min(done + 1, total) + ' of ' + total;
+      }
+      const timerEl = document.getElementById('test-timer');
+      const wpmEl = document.querySelectorAll('[data-design-text-token="display-lg"]')[1];
+      const accEl = document.querySelectorAll('[data-design-text-token="display-lg"]')[2];
+      const ksEl = document.querySelectorAll('[data-design-text-token="display-lg"]')[3];
+      let duration = 60;
+      let remaining = 60;
+      let timerId = null;
+      let running = false;
+      let idx = 0;
+      let buf = [];
+      let errors = 0;
+      let started = false;
+      let startTime = 0;
+      let totalKeys = 0;
+      function fmt(n){const m=String(Math.floor(n/60)).padStart(2,'0');const s=String(n%60).padStart(2,'0');return m+':'+s;}
+      function setDuration(secs){
+        duration=secs; remaining=secs;
+        timerEl.textContent=fmt(remaining);
+        document.querySelectorAll('.dur-btn').forEach(b=>{
+          const active = parseInt(b.dataset.dur,10)===secs;
+          b.className = active
+            ? 'dur-btn px-3 py-1 rounded bg-light-surface-container-lowest text-light-primary font-mono text-mono-md'
+            : 'dur-btn px-3 py-1 rounded text-light-on-surface-variant font-mono text-mono-md hover:text-light-on-surface';
+        });
+      }
+      document.querySelectorAll('.dur-btn').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          setDuration(parseInt(btn.dataset.dur,10));
+          stop(); reset();
+          timerEl.classList.remove('text-light-error');
+        });
+      });
+      const firstDur=document.querySelector('.dur-btn[data-dur="60"]');
+      if(firstDur) firstDur.className='dur-btn px-3 py-1 rounded bg-light-surface-container-lowest text-light-primary font-mono text-mono-md';
+      function tick(){ if(remaining<=0){ stop(); finish(); return;} remaining--; timerEl.textContent=fmt(remaining); if(remaining<=0){ timerEl.classList.add('text-light-error'); finish(); } }
+      function start(){ if(running) return; running=true; if(timerId) clearInterval(timerId); timerId=setInterval(tick,1000); }
+      function stop(){ running=false; if(timerId){ clearInterval(timerId); timerId=null;} }
+      const restartBtn=document.getElementById('restart-test-btn');
+      if(restartBtn) restartBtn.addEventListener('click',()=>{ stop(); timerEl.classList.remove('text-light-error'); setDuration(duration); reset(); });
+      const startBtn=document.getElementById('start-test-btn');
+      if(startBtn) startBtn.addEventListener('click',()=>{
+        if(!started){ started=true; startTime=Date.now(); }
+        if(remaining<=0){ setDuration(duration); reset(); started=true; startTime=Date.now(); }
+        start();
+        updateMetrics();
+      });
+      const pauseBtn=document.getElementById('pause-test-btn');
+      if(pauseBtn) pauseBtn.addEventListener('click',()=>{ stop(); });
+      function reset(){ idx=0; buf=[]; errors=0; started=false; startTime=0; totalKeys=0; renderPassage(); updateMetrics(); }
+      function renderPassage(){
+        if(!passageEl) return;
+        passageEl.innerHTML = KS.map((o,i)=>{
+          const done = i<idx;
+          const cur = i===idx;
+          const ch = o.c;
+          if(done) return '<span class="text-success">'+ch+'</span>';
+          if(cur) return '<span class="bg-light-surface-variant text-light-primary border-b-2 border-light-primary px-1 rounded-sm">'+ch+'</span>';
+          return '<span class="text-light-on-surface">'+ch+'</span>';
+        }).join('');
+      }
+      function updateMetrics(){
+        const typed = idx;
+        const elapsed = started ? (Date.now()-startTime)/1000 : 0;
+        const mins = elapsed/60;
+        const wpm = (mins>0 && elapsed>=2) ? Math.round((typed/5)/mins) : 0;
+        const acc = (totalKeys+errors)>0 ? (((totalKeys)/(totalKeys+errors))*100).toFixed(1) : '100.0';
+        if(wpmEl) wpmEl.innerHTML = wpm + ' <span class="text-title-md font-body text-light-on-surface-variant">WPM</span>';
+        if(accEl) accEl.textContent = acc + '%';
+        if(ksEl) ksEl.innerHTML = typed + ' <span class="text-title-md font-body text-light-error">/ '+errors+' err</span>';
+        updateProgress();
+      }
+      function finish(){ updateMetrics(); }
+      document.addEventListener('keydown', function(e){
+        if(e.key==='Shift'||e.key==='Control'||e.key==='Alt'||e.key==='Meta'||e.key==='Tab'||e.key==='Escape') return;
+        if(!started){ started=true; startTime=Date.now(); start(); }
+        if(idx>=KS.length) return;
+        const target = KS[idx].k;
+        if(e.key==='Backspace'){
+          if(buf.length>0){ buf.pop(); }
+          else if(idx>0){ idx--; buf = KS[idx].k.slice(); buf.pop(); }
+          renderPassage(); updateMetrics(); e.preventDefault(); return;
+        }
+        const key = e.key.length===1 ? e.key : e.key;
+        buf.push(key);
+        totalKeys++;
+        // check prefix match
+        let ok = true;
+        for(let i=0;i<buf.length;i++){
+          if(buf[i] !== target[i]){ ok=false; break; }
+        }
+        if(!ok){
+          errors++;
+          buf=[];
+        } else if(buf.length === target.length){
+          idx++;
+          buf=[];
+          if(idx>=KS.length){ stop(); }
+        }
+        renderPassage(); updateMetrics();
+        e.preventDefault();
+      });
+      // Fill the passage dropdown and load the first passage.
+      function loadPassage(i) {
+        const p = passages[i] || passages[0];
+        KS = buildKS(p.text);
+        if (titleEl) titleEl.textContent = p.title;
+        stop();
+        timerEl.classList.remove('text-light-error');
+        setDuration(duration);
+        reset();
+      }
+      if (selectEl) {
+        passages.forEach(function (p, i) {
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = p.title;
+          selectEl.appendChild(opt);
+        });
+        selectEl.addEventListener('change', function () {
+          loadPassage(parseInt(selectEl.value, 10) || 0);
+        });
+      }
+      loadPassage(0);
+    })();
+  </script>
+
+
+</body></html>
