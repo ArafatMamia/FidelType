@@ -18,13 +18,13 @@ function words(text) {
 }
 
 export default function SpeedTestPage() {
-  const [lang, setLang] = useState(function () {
+  const [lang, setLang] = useState('am');
+  useEffect(function () {
     if (typeof window !== 'undefined') {
       const stored = window.localStorage.getItem('fidelLang');
-      if (stored) return stored;
+      if (stored) setLang(stored);
     }
-    return 'am';
-  });
+  }, []);
 
   useEffect(function () {
     if (typeof window === 'undefined') return;
@@ -168,7 +168,7 @@ export default function SpeedTestPage() {
             className="max-w-[260px] rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md py-2 pl-3 pr-8"
           >
             {passages.map(function (p, i) {
-              return <option key={p.title} value={i}>{p.title}</option>;
+              return <option key={i} value={i}>{p.title}</option>;
             })}
           </select>
           <button type="button" onClick={start} className="inline-flex items-center gap-1 px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">

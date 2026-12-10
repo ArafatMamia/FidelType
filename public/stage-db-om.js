@@ -1,5 +1,21 @@
 window.FIDEL_STAGE_DB = window.FIDEL_STAGE_DB || {};
 window.FIDEL_STAGE_DB.om = {
+  1: { chapter: 1, title: 'Single Letters', mode: 'words', seconds: 120, levels: [
+    { label: 'Letters', items: ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'] }
+  ]},
+  2: { chapter: 1, title: 'Letter Combinations', mode: 'words', seconds: 120, levels: [
+    { label: 'Two-letter groups', items: ['ab','ac','ad','ae','af','ag','ah','ai','aj','ak','al','am','an','ao','ap','aq','ar','as','at','au'] }
+  ]},
+  3: { chapter: 1, title: 'Short Words', mode: 'words', seconds: 120, levels: [
+    { label: 'Short words', items: ['mana', 'buna', 'kara', 'gada', 'biya', 'nama', 'dubbi', 'hojii', 'nagaa', 'fayya'] }
+  ]},
+  4: { chapter: 1, title: 'Short Sentences', mode: 'text', seconds: 120, levels: [
+    { label: 'Sentences', titles: ['Sentence 1', 'Sentence 2', 'Sentence 3'], items: [
+      'Ani barataa dha.',
+      'Ani kitaaba dubbisa.',
+      'Ani mana barumsaa deema.'
+    ]}
+  ]},
   5: { chapter: 2, title: 'Jechoota Afaan Oromoo Waliigalaa', mode: 'words', seconds: 120, levels: [
     { label: 'Maqaa waliigalaa', items: ['bishaan', 'nyaata', 'dabo', 'mana', 'daandii', 'abaaboo', 'muka', 'kitaaba', 'qube', 'mana barumsaa'] },
     { label: 'Fi\'aalee', items: ['deemu', 'dhufu', 'nyaachu', 'dhugu', 'barreessu', 'dubbisu', 'hojjechu', 'barachu', 'ilaalu', 'dhaggeeffachu'] },

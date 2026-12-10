@@ -154,6 +154,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
      <script src="stage-db.js"></script>
    <script src="stage-db-en.js"></script>
    <script src="stage-db-om.js"></script>
+   <script src="lang-gate.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface antialiased">
   <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -175,10 +176,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="index.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
             <span data-design-text-token="label-lg">Course Map</span>
-          </a><a href="../timed-speed-test/TimedSpeedTest.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="/speed-test" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
             <span data-design-text-token="label-lg">Speed Test</span>
-          </a><a href="../typing-games/TypingGames.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="/games" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_esports</span>
             <span data-design-text-token="label-lg">Games</span>
           </a><a href="../keyboard-layout-guide/KeyboardLayoutGuide.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
@@ -526,9 +527,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
         const target = document.getElementById(info[0]);
         if (target) target.setAttribute('class', 'finger-svg fill-light-primary stroke-light-primary-container');
-        const fam = geezFamilies[keyChar] || geezFamilies[(keyChar || '').toUpperCase()];
+        const fam = (LANG === 'am') ? (geezFamilies[keyChar] || geezFamilies[(keyChar || '').toUpperCase()]) : null;
         const glyph = fam ? fam[0] : '';
-        handCue.textContent = info[1] + ' → [' + (keyChar || '').toUpperCase() + '] ' + glyph;
+        handCue.textContent = info[1] + ' → [' + (keyChar || '').toUpperCase() + ']' + (glyph ? ' ' + glyph : '');
       }
 
       // ---- hand gesture SVG lines ----
@@ -824,7 +825,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         modeNative.setAttribute('aria-selected', isPhonetic ? 'false' : 'true');
         modePhonetic.className = isPhonetic ? 'px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md transition-colors duration-keystroke' : 'px-3 py-1 rounded-full text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface transition-colors duration-keystroke';
         modeNative.className = !isPhonetic ? 'px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md transition-colors duration-keystroke' : 'px-3 py-1 rounded-full text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface transition-colors duration-keystroke';
-        sidebarTag.textContent = isPhonetic ? 'Phonetic' : 'Native';
+        sidebarTag.textContent = isPhonetic ? (window.PHONETIC_LABEL || 'Phonetic') : 'Native';
         document.querySelectorAll('[data-phonetic]').forEach(function (el) { el.textContent = isPhonetic ? el.dataset.phonetic : el.dataset.native; });
       }
       if (modePhonetic) modePhonetic.addEventListener('click', function () { setMode('phonetic'); });

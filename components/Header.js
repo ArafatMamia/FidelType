@@ -2,11 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
-// The course map is the first page of the app.
-const links = [
-  { href: '/home', icon: 'home', label: 'Home' },
-  { href: '/', icon: 'map', label: 'Course Map' },
+const allLinks = [
+  { href: '/index.html', icon: 'map', label: 'Course Map' },
   { href: '/speed-test', icon: 'speed', label: 'Speed Test' },
   { href: '/games', icon: 'sports_esports', label: 'Games' },
   { href: '/keyboard-layout-guide/KeyboardLayoutGuide.html', icon: 'grid_view', label: 'Keyboard Guide' },
@@ -14,11 +13,25 @@ const links = [
 
 export default function Header() {
   const pathname = usePathname() || '';
+  const [lang, setLang] = useState('am');
+
+  useEffect(function () {
+    var l = localStorage.getItem('fidelLang');
+    if (!l) {
+      window.location.replace('/language.html?next=' + encodeURIComponent(window.location.pathname + window.location.search));
+      return;
+    }
+    setLang(l);
+  }, []);
+
+  const links = lang === 'am'
+    ? allLinks
+    : allLinks.filter(function (l) { return l.label !== 'Keyboard Guide'; });
 
   return (
     <header className="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div className="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
-        <Link href="/" className="flex items-center gap-gutter-sm rounded">
+        <Link href="/index.html" className="flex items-center gap-gutter-sm rounded">
           <div className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-ethiopic text-title-lg font-bold">
             ፊ
           </div>

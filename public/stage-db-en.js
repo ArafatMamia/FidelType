@@ -1,5 +1,21 @@
 window.FIDEL_STAGE_DB = window.FIDEL_STAGE_DB || {};
 window.FIDEL_STAGE_DB.en = {
+  1: { chapter: 1, title: 'Single Letters', mode: 'words', seconds: 120, levels: [
+    { label: 'Letters', items: ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'] }
+  ]},
+  2: { chapter: 1, title: 'Letter Combinations', mode: 'words', seconds: 120, levels: [
+    { label: 'Two-letter groups', items: ['ab','ac','ad','ae','af','ag','ah','ai','aj','ak','al','am','an','ao','ap','aq','ar','as','at','au'] }
+  ]},
+  3: { chapter: 1, title: 'Short Words', mode: 'words', seconds: 120, levels: [
+    { label: 'Short words', items: ['cat', 'dog', 'sun', 'run', 'big', 'red', 'cup', 'hat', 'pen', 'box'] }
+  ]},
+  4: { chapter: 1, title: 'Short Sentences', mode: 'text', seconds: 120, levels: [
+    { label: 'Sentences', titles: ['Sentence 1', 'Sentence 2', 'Sentence 3'], items: [
+      'I am a student.',
+      'I read a book.',
+      'I go to school.'
+    ]}
+  ]},
   5: { chapter: 2, title: 'Common English Vocabulary', mode: 'words', seconds: 120, levels: [
     { label: 'Everyday nouns', items: ['water', 'food', 'bread', 'house', 'road', 'flower', 'tree', 'book', 'pen', 'school'] },
     { label: 'Verbs', items: ['go', 'come', 'eat', 'drink', 'write', 'read', 'work', 'learn', 'see', 'hear'] },

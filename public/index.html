@@ -150,6 +150,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body { font-family: 'Geist', 'Noto Sans Ethiopic', sans-serif; }
     .font-ethiopic { font-family: 'Noto Sans Ethiopic', 'Geist', sans-serif; }
   </style>
+  <script src="lang-gate.js"></script>
+<script>(function(){var l=localStorage.getItem('fidelLang');if(l&&l!=='am'){document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a').forEach(function(a){var h=a.getAttribute('href')||'';if(/lesson-\d+\.html|syllables\.html/.test(h))a.setAttribute('href','stage.html?s=1');else if(h==='words.html')a.setAttribute('href','stage.html?s=3');else if(h==='paragraphs.html')a.setAttribute('href','stage.html?s=4');
+      if(l&&l!=='am'){document.querySelectorAll('.am-only').forEach(function(e){e.style.display='none';});document.querySelectorAll('.nonam-only').forEach(function(e){e.style.display='';});}});});}})();</script>
 </head>
 <body class="bg-light-surface text-light-on-surface antialiased">
   <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -169,10 +172,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="./" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-body text-label-lg transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
             <span data-design-text-token="label-lg">Course Map</span>
-          </a><a href="timed-speed-test/TimedSpeedTest.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="/speed-test" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
             <span data-design-text-token="label-lg">Speed Test</span>
-          </a><a href="typing-games/TypingGames.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="/games" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_esports</span>
             <span data-design-text-token="label-lg">Games</span>
           </a><a href="keyboard-layout-guide/KeyboardLayoutGuide.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
@@ -233,7 +236,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Stages 1 to 4 in one row -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
           <!-- Stage 1 -->
-          <button type="button" id="stage1Toggle" aria-expanded="false" aria-controls="stage1Lessons" onclick="toggleStage1()" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <button type="button" id="stage1Toggle" aria-expanded="false" aria-controls="stage1Lessons" onclick="toggleStage1()" class="am-only text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="font-mono text-mono-md text-light-on-surface-variant flex items-center justify-between gap-gutter-xs pointer-events-none">
               <span>Stage 1 &middot; Active &middot; 9 lessons</span>
               <span id="stage1Chevron" class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
@@ -243,7 +246,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
 
           <!-- Stage 2 -->
-          <button type="button" id="stage2Toggle" aria-expanded="false" aria-controls="stage2Lessons" onclick="toggleStage2()" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <button type="button" id="stage2Toggle" aria-expanded="false" aria-controls="stage2Lessons" onclick="toggleStage2()" class="am-only text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="font-mono text-mono-md text-light-on-surface-variant flex items-center justify-between gap-gutter-xs pointer-events-none">
               <span>Stage 2 &middot; Active &middot; 9 lessons</span>
               <span id="stage2Chevron" class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
@@ -251,6 +254,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 class="font-headline text-title-md text-light-on-surface pointer-events-none">7-Order Syllables</h2>
             <p class="font-body text-body-md text-light-on-surface-variant pointer-events-none">Consonant + vowel combinations</p>
           </button>
+
+          <!-- Stage 1 (non-Amharic single lesson) -->
+          <a href="stage.html?s=1" class="nonam-only bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors" style="display:none">
+            <span class="font-mono text-mono-md text-light-on-surface-variant">Stage 1</span>
+            <h2 class="font-headline text-title-md text-light-on-surface">Single Letters</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Individual letters &amp; finger reach</p>
+          </a>
+
+          <!-- Stage 2 (non-Amharic single lesson) -->
+          <a href="stage.html?s=2" class="nonam-only bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors" style="display:none">
+            <span class="font-mono text-mono-md text-light-on-surface-variant">Stage 2</span>
+            <h2 class="font-headline text-title-md text-light-on-surface">Letter Combinations</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Two-letter groups</p>
+          </a>
 
           <!-- Stage 3 -->
           <a href="words.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-light-surface-container transition-colors">
