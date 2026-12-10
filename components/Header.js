@@ -65,6 +65,13 @@ export default function Header() {
           })}
         </nav>
 
+        <a
+          href="/language.html"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors"
+        >
+          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+          <span>Change language</span>
+        </a>
         <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container tabular-nums">
           <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
             local_fire_department

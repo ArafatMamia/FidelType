@@ -163,7 +163,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
         <!-- Brand Mark -->
-        <a href="../index.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
           <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-ethiopic text-title-lg font-bold">ፊ</div>
           <div class="flex flex-col">
             <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">FidelType</span>
@@ -189,6 +189,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Right Controls: Language + Input Method Switcher + Streak -->
         <div class="flex items-center gap-gutter-sm">
+          <a href="language.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+            <span>Change language</span>
+          </a>
           <select id="lang-select" class="px-2 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-body text-label-md" aria-label="Language">
             <option value="am">Amharic</option>
             <option value="en">English</option>

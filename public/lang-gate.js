@@ -15,9 +15,6 @@
     location.replace(target);
   }
 
-  if (lang === 'am') {
-    document.querySelectorAll('[aria-label="QWERTY virtual keyboard"]').forEach(function (e) { e.style.display = 'none'; });
-  }
   var phoneticLabel = (lang === 'en') ? 'English' : (lang === 'om') ? 'Oromic' : 'Phonetic';
   window.PHONETIC_LABEL = phoneticLabel;
 
@@ -38,6 +35,10 @@
       var sub = document.querySelector('p[data-design-text-token="body-md"]');
       if (sub) sub.textContent = 'Step-by-step mastery from single letters to words and full paragraphs.';
     }
+    // Show QWERTY keyboard only for non-Amharic; hide it for Amharic.
+    document.querySelectorAll('[aria-label="QWERTY virtual keyboard"]').forEach(function (e) {
+      e.style.display = (lang === 'am') ? 'none' : '';
+    });
     // Language-aware switcher labels.
     var btn = document.getElementById('mode-phonetic');
     if (btn) {
@@ -45,14 +46,14 @@
       if (span) span.textContent = phoneticLabel;
     }
     var tag = document.getElementById('sidebar-mode-tag');
-    if (tag && tag.textContent === 'Phonetic') tag.textContent = phoneticLabel;
+    if (tag && (tag.textContent === 'Phonetic' || tag.textContent === 'GeezIME')) tag.textContent = phoneticLabel;
     // Strip Amharic glyph from the stage hand cue for non-Amharic users.
     var hc = document.getElementById('hand-cue-text');
     if (hc && lang !== 'am') {
       hc.textContent = hc.textContent.replace(/\s+[\u1200-\u137F]+\s*$/, '').trim();
     }
     document.querySelectorAll('button span[data-design-text-token="label-md"]').forEach(function (s) {
-      if (s.textContent === 'Phonetic') s.textContent = phoneticLabel;
+      if (s.textContent === 'Phonetic' || s.textContent === 'GeezIME') s.textContent = phoneticLabel;
     });
   }
 
