@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Language — FidelType</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#00337F', 'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#234B9A', 'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#875200', 'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFE3BD', 'light-on-secondary-container': '#482A00',
+        'light-surface': '#F8F9FB', 'light-on-surface': '#191C1E',
+        'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#EDEEF0', 'light-outline': '#747782',
+        'light-outline-variant': '#C4C6D3', 'light-on-surface-variant': '#434651',
+        'success': '#146C43',
+      },
+      fontFamily: { 'headline': ['"Outfit"', 'sans-serif'], 'body': ['"Geist"', 'sans-serif'], 'label': ['"Geist"', 'sans-serif'], 'mono': ['"Geist Mono"', 'monospace'] },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Geist', 'Noto Sans Ethiopic', sans-serif; }
+    .font-ethiopic { font-family: 'Noto Sans Ethiopic', 'Geist', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-ethiopic text-lg font-bold">ፊ</div>
+          <div class="flex flex-col">
+            <span class="font-headline text-base text-light-on-surface leading-tight">FidelType</span>
+            <span class="font-label text-xs text-light-on-surface-variant leading-tight">Amharic Tutor</span>
+          </div>
+        </a>
+        <a href="index.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded text-light-on-surface-variant font-body text-sm hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          Back to Course Map
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[720px] w-full mx-auto px-6 py-12 flex flex-col gap-8">
+      <div class="flex flex-col gap-2 text-center">
+        <h1 class="font-headline text-3xl text-light-on-surface">Choose your language</h1>
+        <p class="font-body text-base text-light-on-surface-variant">Pick a language. The typing lessons will use it.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <button type="button" data-lang="am" class="lang-btn text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-2 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-ethiopic text-3xl text-light-primary">አማ</span>
+          <span class="font-headline text-lg text-light-on-surface">Amharic</span>
+          <span class="font-body text-sm text-light-on-surface-variant">አማርኛ</span>
+        </button>
+        <button type="button" data-lang="en" class="lang-btn text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-2 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-headline text-3xl text-light-primary">EN</span>
+          <span class="font-headline text-lg text-light-on-surface">English</span>
+          <span class="font-body text-sm text-light-on-surface-variant">English</span>
+        </button>
+        <button type="button" data-lang="om" class="lang-btn text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-2 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-headline text-3xl text-light-primary">OM</span>
+          <span class="font-headline text-lg text-light-on-surface">Afaan Oromo</span>
+          <span class="font-body text-sm text-light-on-surface-variant">Afaan Oromoo</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const next = params.get('next') || 'index.html';
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          localStorage.setItem('fidelLang', btn.dataset.lang);
+          location.href = next;
+        });
+      });
+    })();
+  </script>
+</body></html>

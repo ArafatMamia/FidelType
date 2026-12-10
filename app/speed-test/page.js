@@ -18,6 +18,14 @@ function words(text) {
 }
 
 export default function SpeedTestPage() {
+  const [lang, setLang] = useState(function () {
+    if (typeof window !== 'undefined') {
+      const stored = window.localStorage.getItem('fidelLang');
+      if (stored) return stored;
+      window.location.replace('/language.html?next=' + encodeURIComponent(window.location.pathname));
+    }
+    return 'am';
+  });
   const [passage, setPassage] = useState(0);
   const [duration, setDuration] = useState(60);
   const [remaining, setRemaining] = useState(60);
@@ -27,7 +35,8 @@ export default function SpeedTestPage() {
   // Typing state lives in a ref, so a fast run of keys never reads a stale value.
   const typed = useRef({ idx: 0, buf: [], errors: 0, totalKeys: 0 });
 
-  const text = PASSAGES[passage].text;
+  const passages = PASSAGES[lang] || PASSAGES.am;
+  const text = passages[passage].text;
   const KS = useMemo(function () {
     return text.split('').map(function (ch) {
       return { c: ch, k: GEEZ.keymap[ch] || [ch] };
@@ -137,12 +146,22 @@ export default function SpeedTestPage() {
 
         <div className="flex flex-wrap items-center gap-gutter-sm">
           <select
-            aria-label="Select Amharic passage"
+            aria-label="Select language"
+            value={lang}
+            onChange={function (e) { const v = e.target.value; setLang(v); if (typeof window !== 'undefined') window.localStorage.setItem('fidelLang', v); setPassage(0); reset(); }}
+            className="rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md py-2 pl-3 pr-8"
+          >
+            <option value="am">Amharic</option>
+            <option value="en">English</option>
+            <option value="om">Afaan Oromo</option>
+          </select>
+          <select
+            aria-label="Select passage"
             value={passage}
             onChange={function (e) { setPassage(Number(e.target.value)); reset(); }}
             className="max-w-[260px] rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md py-2 pl-3 pr-8"
           >
-            {PASSAGES.map(function (p, i) {
+            {passages.map(function (p, i) {
               return <option key={p.title} value={i}>{p.title}</option>;
             })}
           </select>
@@ -179,7 +198,7 @@ export default function SpeedTestPage() {
 
       <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
         <div className="flex items-center justify-between border-b border-light-surface-container pb-gutter-sm">
-          <span className="font-headline text-title-md text-light-on-surface">{PASSAGES[passage].title}</span>
+          <span className="font-headline text-title-md text-light-on-surface">{passages[passage].title}</span>
           <span className="font-label text-label-md text-light-on-surface-variant">
             Word {Math.min(doneWords + 1, totalWords)} of {totalWords}
           </span>

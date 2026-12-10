@@ -8,7 +8,8 @@
  * - Every character must have a GeezIME key in the stage page.
  * - Add an item to "items". Add an optional name to "titles" at the same index.
  */
-window.FIDEL_STAGE_DB = {
+window.FIDEL_STAGE_DB = window.FIDEL_STAGE_DB || {};
+window.FIDEL_STAGE_DB.am = {
   5: {
     chapter: 2, title: 'Common Amharic Vocabulary', mode: 'words', seconds: 120,
     levels: [

@@ -151,7 +151,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body { font-family: 'Geist', 'Noto Sans Ethiopic', sans-serif; }
     .font-ethiopic { font-family: 'Noto Sans Ethiopic', 'Geist', sans-serif; }
   </style>
-  <script src="stage-db.js"></script>
+     <script src="stage-db.js"></script>
+   <script src="stage-db-en.js"></script>
+   <script src="stage-db-om.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface antialiased">
   <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -184,8 +186,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg">Keyboard Guide</span>
           </a></nav>
 
-        <!-- Right Controls: Input Method Switcher + Streak -->
+        <!-- Right Controls: Language + Input Method Switcher + Streak -->
         <div class="flex items-center gap-gutter-sm">
+          <select id="lang-select" class="px-2 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-body text-label-md" aria-label="Language">
+            <option value="am">Amharic</option>
+            <option value="en">English</option>
+            <option value="om">Afaan Oromo</option>
+          </select>
           <div role="tablist" aria-label="Keyboard input method" class="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
             <button role="tab" id="mode-phonetic" aria-selected="true" class="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md transition-colors duration-keystroke">
               <span data-design-text-token="label-md">GeezIME</span>
@@ -434,7 +441,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // ---- stage content ----
       const STAGE_ID = Number(new URLSearchParams(location.search).get('s') || 5);
-      const STAGE = (window.FIDEL_STAGE_DB || {})[STAGE_ID] || null;
+      const storedLang = localStorage.getItem('fidelLang');
+      if (!storedLang) {
+        location.replace('language.html?next=' + encodeURIComponent(location.pathname + location.search));
+        return;
+      }
+      const LANG = storedLang;
+      const STAGE = (((window.FIDEL_STAGE_DB || {})[LANG] || {})[STAGE_ID]) || null;
       const STAGE_NO = STAGE ? STAGE_ID : 5;
       const LEVELS = (STAGE && Array.isArray(STAGE.levels) ? STAGE.levels : []).filter(function (lv) {
         return lv && lv.items && lv.items.length;
@@ -897,8 +910,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           errors++;
           mistakes++;
           status[idx] = 'bad';
-          idx++;
           buf = [];
+          // In Chapter 2 and 3, a wrong key does not move to the next letter.
+          const strictStage = (STAGE.chapter === 2 || STAGE.chapter === 3);
+          if (strictStage) {
+            const ac = document.getElementById('active-char');
+            if (ac) { ac.classList.add('bg-light-error-container', 'text-light-error'); setTimeout(function(){ ac.classList.remove('bg-light-error-container','text-light-error'); }, 200); }
+          }
+          if (!strictStage) { idx++; }
         } else if (buf.length === seq.length) {
           correct++;
           status[idx] = 'ok';
@@ -934,6 +953,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (chapterEl && STAGE) chapterEl.textContent = 'Chapter ' + STAGE.chapter + ' · Stage ' + STAGE_NO;
       if (nameEl && STAGE) nameEl.textContent = STAGE.title;
       document.title = 'Stage ' + STAGE_NO + ': ' + (STAGE ? STAGE.title : 'Practice') + ' — FidelType';
+      // language selector
+      const langSelect = document.getElementById('lang-select');
+      if (langSelect) {
+        langSelect.value = LANG;
+        langSelect.addEventListener('change', function () {
+          localStorage.setItem('fidelLang', langSelect.value);
+          location.reload();
+        });
+      }
       loadParagraph(0, 0);
     })();
   </script>

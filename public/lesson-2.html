@@ -778,20 +778,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.addEventListener('keydown', function (e) {
         // restart shortcut
         if (e.key === 'Escape') { resetDrill(); return; }
-        if (e.key === ' ') {
-          if (pendingAdvance) {
-            pendingAdvance = false;
-            idx++;
-            buf = [];
-            if (idx >= drill.length) { finished = true; }
-            renderPrompt();
-            updateHint();
-            updateStats();
-          }
-          e.preventDefault();
-          return;
-        }
-        if (finished || pendingAdvance) return;
+        if (e.key === ' ') { e.preventDefault(); return; }
+        if (finished) return;
         // ignore modifier-only
         if (e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta' || e.key === 'Tab') return;
         if (idx >= drill.length) { finished = true; updateHint(); return; }
@@ -819,8 +807,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           // completed target
           correct++;
           completedChars.add(drill[idx]);
-          pendingAdvance = true;
+          idx++;
           buf = [];
+          if (idx >= drill.length) { finished = true; }
           renderPrompt();
         }
         updateHint();
