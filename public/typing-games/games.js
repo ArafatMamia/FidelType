@@ -27,7 +27,15 @@
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
   function isModifier(key) { return MODIFIERS.indexOf(key) !== -1; }
   function remove(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
-  function want(target) { return keymap[target] || [target]; }
+  function want(target) {
+    if (target.length === 1) return keymap[target] || [target];
+    const keys = [];
+    target.split('').forEach(function (ch) {
+      const k = keymap[ch] || [ch];
+      k.forEach(function (x) { keys.push(x); });
+    });
+    return keys;
+  }
 
   // Pick the item that reads this key. A started sequence wins, then the lowest item.
   function chooseItem(items, key, pos) {
@@ -56,14 +64,14 @@
       setText('game-time', clock(timeLeft));
     }
     function spawn() {
-      const ch = pick(FIDEL);
+      const word = pick(words);
       const el = document.createElement('div');
       el.className = 'absolute flex flex-col items-center justify-center rounded-full bg-light-surface-container-lowest border-2 border-light-primary shadow-sm';
-      el.style.cssText = 'width:68px;height:68px;transform:translate(-50%,-50%);left:' + (10 + Math.random() * 80) + '%;top:-8%;';
-      el.innerHTML = '<span class="font-ethiopic text-headline-md text-light-primary font-bold">' + ch + '</span>' +
-        '<span class="font-mono text-label-sm text-light-on-surface-variant">' + want(ch).join('') + '</span>';
+      el.style.cssText = 'width:96px;height:96px;transform:translate(-50%,-50%);left:' + (10 + Math.random() * 80) + '%;top:-8%;';
+      el.innerHTML = '<span class="font-ethiopic text-title-md text-light-primary font-bold">' + word + '</span>' +
+        '<span class="font-mono text-label-sm text-light-on-surface-variant">' + want(word).join('') + '</span>';
       if (field) field.appendChild(el);
-      bubbles.push({ el: el, target: ch, buf: [], y: -8, speed: (12 + Math.random() * 3) * pace(Date.now() - startAt) });
+      bubbles.push({ el: el, target: word, buf: [], y: -8, speed: (12 + Math.random() * 3) * pace(Date.now() - startAt) });
     }
     function pop(b) {
       b.el.style.transition = 'transform 130ms ease-out, opacity 130ms ease-out';
@@ -327,20 +335,20 @@
     }
     const ROWS = [6, 28, 50, 72]; // fixed lanes keep the clouds apart
     function spawn() {
-      const ch = pick(FIDEL);
-      if (state.items.some(function (it) { return it.target === ch; })) return;
+      const word = pick(words);
+      if (state.items.some(function (it) { return it.target === word; })) return;
       const used = state.items.map(function (it) { return it.row; });
       const free = [0, 1, 2, 3].filter(function (i) { return used.indexOf(i) === -1; });
       const row = free.length ? pick(free) : Math.floor(Math.random() * ROWS.length);
       const el = document.createElement('div');
       el.style.cssText = 'position:absolute;left:100%;padding:10px 22px;background:#FFFFFF;border:2px solid #234B9A;border-radius:9999px;box-shadow:0 2px 8px rgba(0,0,0,.10);text-align:center;';
       el.style.top = ROWS[row] + '%';
-      el.innerHTML = '<div style="font-size:34px;font-family:\'Noto Sans Ethiopic\',sans-serif;color:#00337F;font-weight:700;line-height:1.1;">' + ch + '</div>' +
-        '<div style="font-family:Geist Mono,monospace;font-size:12px;color:#434651;">' + want(ch).join(' ') + '</div>';
+      el.innerHTML = '<div style="font-size:24px;font-family:\'Noto Sans Ethiopic\',sans-serif;color:#00337F;font-weight:700;line-height:1.1;">' + word + '</div>' +
+        '<div style="font-family:Geist Mono,monospace;font-size:12px;color:#434651;">' + want(word).join(' ') + '</div>';
       if (sky) sky.appendChild(el);
       const x = 100 + Math.random() * 35; // enter at different times
       el.style.left = x + '%';
-      state.items.push({ el: el, target: ch, buf: [], row: row, x: x, speed: speedFor() });
+      state.items.push({ el: el, target: word, buf: [], row: row, x: x, speed: speedFor() });
     }
     function pop(it) {
       it.el.style.transition = 'transform 130ms ease-out, opacity 130ms ease-out';

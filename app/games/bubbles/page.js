@@ -55,7 +55,7 @@ export default function BubblesPage() {
       <section id="bubbles-root" className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
         <div className="px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md tabular-nums">
           <span className="font-body text-body-md text-light-on-surface-variant">
-            All Fidel letters fall here. The game runs for 30 minutes and gets faster.
+            Words fall here. The game runs for 30 minutes and gets faster.
           </span>
           <div className="flex items-center gap-gutter-lg">
             <div className="flex items-center gap-1.5">

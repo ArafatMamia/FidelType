@@ -15,6 +15,9 @@
     location.replace(target);
   }
 
+  if (lang === 'am') {
+    document.querySelectorAll('[aria-label="QWERTY virtual keyboard"]').forEach(function (e) { e.style.display = 'none'; });
+  }
   var phoneticLabel = (lang === 'en') ? 'English' : (lang === 'om') ? 'Oromic' : 'Phonetic';
   window.PHONETIC_LABEL = phoneticLabel;
 
@@ -23,11 +26,17 @@
     if (lang && lang !== 'am') {
       document.querySelectorAll('a[href*="KeyboardLayoutGuide"]').forEach(function (a) { a.style.display = 'none'; });
       document.querySelectorAll('[aria-label="Amharic virtual keyboard"]').forEach(function (e) { e.style.display = 'none'; });
+      document.querySelectorAll('[aria-label="QWERTY virtual keyboard"]').forEach(function (e) { e.style.display = ''; });
       var hr = document.getElementById('home-row-grid');
       if (hr && hr.parentElement) hr.parentElement.style.display = 'none';
       // Hide am-only toggle buttons and show non-am cards on course map.
       document.querySelectorAll('.am-only').forEach(function (e) { e.style.display = 'none'; });
       document.querySelectorAll('.nonam-only').forEach(function (e) { e.style.display = ''; });
+      // Adapt the course map heading for non-Amharic users.
+      var h1 = document.querySelector('h1[data-design-text-token="headline-lg"]');
+      if (h1) h1.textContent = (lang === 'om') ? 'Afaan Oromo Typing Curriculum' : 'English Typing Curriculum';
+      var sub = document.querySelector('p[data-design-text-token="body-md"]');
+      if (sub) sub.textContent = 'Step-by-step mastery from single letters to words and full paragraphs.';
     }
     // Language-aware switcher labels.
     var btn = document.getElementById('mode-phonetic');

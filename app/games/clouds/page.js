@@ -25,7 +25,7 @@ export default function CloudsPage() {
           </Link>
           <h1 className="font-headline text-headline-lg text-light-on-surface">Clouds (የደመና ጨዋታ)</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Clouds drift in at random times. Type a Fidel before its cloud leaves the sky.
+            Clouds drift in at random times. Type the word before its cloud leaves the sky.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-gutter-md tabular-nums">
@@ -57,7 +57,7 @@ export default function CloudsPage() {
         </div>
 
         <p className="mt-gutter-sm font-body text-body-md text-light-on-surface-variant text-center">
-          One Fidel at a time. Up to 4 clouds can be on screen. A cloud that leaves the sky costs one life.
+          One word at a time. Up to 4 clouds can be on screen. A cloud that leaves the sky costs one life.
         </p>
       </section>
     </main>
