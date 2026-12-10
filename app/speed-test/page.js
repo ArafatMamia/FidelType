@@ -22,10 +22,16 @@ export default function SpeedTestPage() {
     if (typeof window !== 'undefined') {
       const stored = window.localStorage.getItem('fidelLang');
       if (stored) return stored;
-      window.location.replace('/language.html?next=' + encodeURIComponent(window.location.pathname));
     }
     return 'am';
   });
+
+  useEffect(function () {
+    if (typeof window === 'undefined') return;
+    if (!window.localStorage.getItem('fidelLang')) {
+      window.location.replace('/language.html?next=' + encodeURIComponent(window.location.pathname));
+    }
+  }, []);
   const [passage, setPassage] = useState(0);
   const [duration, setDuration] = useState(60);
   const [remaining, setRemaining] = useState(60);

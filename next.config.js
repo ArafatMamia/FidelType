@@ -1,9 +1,9 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
-  // The course map is the first page. It lives at public/index.html.
+  // The language selection page is the entry point.
   async rewrites() {
     return {
-      beforeFiles: [{ source: '/', destination: '/index.html' }],
+      beforeFiles: [{ source: '/', destination: '/language.html' }],
       afterFiles: [],
       fallback: [],
     };
