@@ -189,10 +189,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Right Controls: Language + Input Method Switcher + Streak -->
         <div class="flex items-center gap-gutter-sm">
-          <a href="language.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
-            <span>Change language</span>
-          </a>
           <select id="lang-select" class="px-2 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-body text-label-md" aria-label="Language">
             <option value="am">Amharic</option>
             <option value="en">English</option>
@@ -206,6 +202,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-md">Native</span>
             </button>
           </div>
+          <a href="language.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+            <span>Change language</span>
+          </a>
           <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container tabular-nums">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_fire_department</span>
             <span data-design-text-token="mono-md" class="font-mono text-mono-md">7d</span>
@@ -565,7 +565,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function keycapCenter(key) {
         const k = String(key).toLowerCase();
         const sel = '.keycap[data-key="' + k.replace(/"/g, '\\"') + '"]';
-        let el = document.querySelector(sel);
+        let el = (kbContainer || document).querySelector(sel);
         if (!el && k === ' ') el = document.querySelector('.keycap[data-key=" "]');
         if (!el) return null;
         const cRect = kbContainer.getBoundingClientRect();
@@ -626,7 +626,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!remaining) return;
         remaining.forEach(function (k) {
           const key = String(k).toLowerCase();
-          const el = document.querySelector('.keycap[data-key="' + key.replace(/"/g,'\\"') + '"]');
+          const el = (kbContainer || document).querySelector('.keycap[data-key="' + key.replace(/"/g,'\\"') + '"]');
           if (el) el.classList.add('ring-2','ring-light-primary','ring-offset-1');
         });
       }
@@ -946,7 +946,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         renderPrompt();
         updateHint();
         updateStats();
-        const keyEl = document.querySelector('.keycap[data-key="' + String(e.key).toLowerCase().replace(/"/g, '\\"') + '"]');
+        const keyEl = (kbContainer || document).querySelector('.keycap[data-key="' + String(e.key).toLowerCase().replace(/"/g, '\\"') + '"]');
         if (keyEl) { keyEl.classList.add('scale-95'); setTimeout(function () { keyEl.classList.remove('scale-95'); }, 100); }
         if (idx >= drill.length) {
           if (IS_WORDS) { awaiting = true; updateHint(); updateStats(); return; }

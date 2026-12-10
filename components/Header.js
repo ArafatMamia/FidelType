@@ -13,7 +13,10 @@ const allLinks = [
 
 export default function Header() {
   const pathname = usePathname() || '';
-  const [lang, setLang] = useState('am');
+  const [lang, setLang] = useState(function () {
+    if (typeof window === 'undefined') return 'am';
+    return localStorage.getItem('fidelLang') || 'am';
+  });
 
   useEffect(function () {
     var l = localStorage.getItem('fidelLang');
@@ -65,6 +68,14 @@ export default function Header() {
           })}
         </nav>
 
+        <div role="tablist" aria-label="Keyboard input method" className="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1">
+          <button role="tab" aria-selected={true} className="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md">
+            <span>{lang === 'am' ? 'Phonetic' : (lang === 'om' ? 'Oromic' : 'English')}</span>
+          </button>
+          <button role="tab" aria-selected={false} className="px-3 py-1 rounded-full text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface">
+            <span>Native</span>
+          </button>
+        </div>
         <a
           href="/language.html"
           className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors"

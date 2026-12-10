@@ -17,6 +17,10 @@
   vertical-align: middle;
 }
 
+html {
+  overflow-y: scroll;
+}
+
 body {
   font-family: 'Geist', 'Noto Sans Ethiopic', sans-serif;
   background: #f8f9fb;
