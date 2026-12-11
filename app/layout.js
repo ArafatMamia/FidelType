@@ -4,6 +4,9 @@ import Header from '../components/Header';
 export const metadata = {
   title: 'FidelType — Amharic Typing Tutor',
   description: 'Learn to type Amharic with GeezIME layouts, lessons, games and speed tests.',
+  manifest: '/manifest.json',
+  themeColor: '#00337F',
+  appleWebApp: { capable: true, statusBarStyle: 'default', title: 'FidelType' },
 };
 
 export default function RootLayout({ children }) {
