@@ -20,7 +20,7 @@
     btn.type = 'button';
     btn.textContent = 'Install app';
     btn.setAttribute('aria-label', 'Install FidelType app');
-    btn.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;padding:10px 16px;border-radius:9999px;background:#00337F;color:#fff;font-family:inherit;font-size:14px;border:none;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;';
+    btn.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;padding:10px 16px;border-radius:9999px;background:#006948;color:#fff;font-family:inherit;font-size:14px;border:none;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;';
     btn.addEventListener('click', function () {
       if (deferredPrompt) {
         deferredPrompt.prompt();

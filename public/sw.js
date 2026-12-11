@@ -1,5 +1,5 @@
 /* FidelType service worker. */
-const CACHE = 'fideltypes-v3';
+const CACHE = 'fideltypes-v4';
 const SHELL = [
   '/',
   '/index.html',
