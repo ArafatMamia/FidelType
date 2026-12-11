@@ -218,7 +218,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-gutter-xs max-w-xl">
           <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Amharic Touch Typing Curriculum</h1>
           <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">Step-by-step mastery from single Fidel letters to 7-order syllables, short words, and full Amharic paragraphs.</p>
-          <a href="language.html" class="inline-flex items-center gap-1 text-light-primary font-body text-label-md hover:underline"><span class="material-symbols-outlined text-[16px]">translate</span>Choose language</a>
+          <div class="relative inline-block self-start">
+            <button type="button" id="uiLangBtn" aria-expanded="false" aria-controls="uiLangMenu" class="inline-flex items-center gap-1 text-light-primary font-body text-label-md hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded"><span class="material-symbols-outlined text-[16px]">translate</span><span>Choose language</span></button>
+            <div id="uiLangMenu" class="hidden absolute left-0 top-full mt-1 z-30 min-w-[150px] bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-lg p-1 flex-col">
+              <button type="button" data-site-lang="am" class="text-left px-3 py-2 rounded font-body text-sm text-light-on-surface hover:bg-light-surface-container">አማርኛ</button>
+              <button type="button" data-site-lang="en" class="text-left px-3 py-2 rounded font-body text-sm text-light-on-surface hover:bg-light-surface-container">English</button>
+            </div>
+          </div>
         </div>
         <div class="flex items-center gap-gutter-xl tabular-nums">
           <div class="flex flex-col">
@@ -810,4 +816,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
   <script src="ui-lang.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('uiLangBtn');
+      var menu = document.getElementById('uiLangMenu');
+      if (!btn || !menu) return;
+
+      function close() {
+        menu.classList.add('hidden');
+        menu.classList.remove('flex');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      btn.addEventListener('click', function () {
+        var open = menu.classList.contains('hidden');
+        if (open) {
+          menu.classList.remove('hidden');
+          menu.classList.add('flex');
+          btn.setAttribute('aria-expanded', 'true');
+        } else {
+          close();
+        }
+      });
+
+      menu.querySelectorAll('[data-site-lang]').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          try { localStorage.setItem('fidelUiLang', opt.getAttribute('data-site-lang')); } catch (e) {}
+          close();
+          location.reload();
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!menu.contains(e.target) && !btn.contains(e.target)) close();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') close();
+      });
+    })();
+  </script>
 </body></html>
