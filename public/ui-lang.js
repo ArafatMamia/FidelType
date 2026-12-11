@@ -105,7 +105,17 @@
     'Professional Speed Test': 'የሙያ የፍጥነት ፈተና',
     'Timed office texts at full speed.': 'የቢሮ ጽሑፎች በሙሉ ፍጥነት',
     'Document Typing': 'የሰነድ መተየብ',
-    'Title block and body of a document.': 'የሰነድ ርዕስና አካል'
+    'Title block and body of a document.': 'የሰነድ ርዕስና አካል',
+    'Business Letters': 'የንግድ ደብዳቤዎች',
+    'Formal greeting and request.': 'መደበኛ ሰላምታ እና ጥያቄ',
+    'Educational Texts': 'የትምህርት ጽሑፎች',
+    'Lesson texts for teaching.': 'ለማስተማር የትምህርት ጽሑፎች',
+    'Office Documents': 'የቢሮ ሰነዶች',
+    'Memo and meeting agenda.': 'ማስታወሻ እና የስብሰባ አጀንዳ',
+    'Free Typing Practice': 'ነጻ የመተየብ ልምምድ',
+    'Open practice at your own pace.': 'በራስዎ ፍጥነት ክፍት ልምምድ',
+    'Final Typing Assessment': 'የመጨረሻ የመተየብ ግምገማ',
+    'Mixed texts to test the full course.': 'ሙሉ ኮርሱን ለመፈተሽ የተቀላቀሉ ጽሑፎች'
   };
 
   function uiLang() {
