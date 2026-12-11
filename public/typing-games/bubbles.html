@@ -231,7 +231,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <section id="bubbles-root" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+      <section id="bubbles-root" data-fidel-game="bubbles" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
         <div class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md tabular-nums">
           <span class="font-body text-body-md text-light-on-surface-variant">Type the GeezIME key sequence before the timer runs out.</span>
           <div class="flex items-center gap-gutter-lg">
@@ -255,12 +255,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div id="bubbles-arena" class="relative bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
-          <div id="bubble-field" class="relative h-[340px] overflow-hidden rounded-md bg-light-surface"></div>
+          <div id="bubble-field" class="relative h-[420px] overflow-hidden rounded-md bg-[#0B3B70]">
+            <canvas data-game-canvas tabindex="0" aria-label="Bubbles game field" class="block h-full w-full cursor-pointer outline-none"></canvas>
+          </div>
 
           <div class="mt-gutter-lg pt-gutter-md border-t-2 border-dashed border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
             <div class="flex items-center gap-gutter-sm">
               <span class="font-label text-label-md text-light-on-surface-variant">Active Keystroke Buffer:</span>
-              <span id="game-buffer" class="px-3 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-primary">_</span>
+              <span id="game-buffer" data-hud="buffer" class="px-3 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-primary">_</span>
+              <span class="font-label text-label-md text-light-on-surface-variant">Accuracy:</span>
+              <span id="game-acc" data-hud="acc" class="font-mono text-mono-md text-success">100%</span>
             </div>
             <span class="font-body text-body-md text-light-on-surface-variant">Tip: Use Shift for ejectives (<span class="font-mono text-mono-md">S</span> → ሸ, <span class="font-mono text-mono-md">T</span> → ጠ) and <span class="font-mono text-mono-md">2</span> for secondary consonants (<span class="font-mono text-mono-md">s2</span> → ሠ).</span>
           </div>
@@ -269,6 +273,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
   </div>
+  <script src="game-words.js"></script>
   <script src="geez-map.js"></script>
-  <script src="games.js"></script>
+  <script src="engine/engine.js"></script>
+  <script src="engine/typing.js"></script>
+  <script src="engine/bubbles.js"></script>
+  <script src="engine/mount.js"></script>
+  <script src="../ui-lang.js"></script>
 </body></html>

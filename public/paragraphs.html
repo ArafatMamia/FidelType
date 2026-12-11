@@ -709,12 +709,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       // ---- paragraph control ----
+      const MIN_ITEMS = 20;
+      let textQueue = [];
+      let textLevel = -1;
+      function shuffledText(list) {
+        const a = list.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      // Every set has at least 20 items. Short sets repeat, shuffled, so the
+      // same paragraph never comes twice in a row.
+      function buildTextQueue(level) {
+        const base = (level.paragraphs || []).map(function (t, i) {
+          return { text: t, title: ((level.titles || [])[i]) || '' };
+        }).filter(function (x) { return x.text; });
+        if (!base.length) return [];
+        const out = [];
+        const size = Math.max(MIN_ITEMS, base.length);
+        while (out.length < size) {
+          const round = shuffledText(base);
+          if (out.length && round.length > 1 && round[0].text === out[out.length - 1].text) {
+            round.push(round.shift());
+          }
+          for (let i = 0; i < round.length && out.length < size; i++) out.push(round[i]);
+        }
+        return out;
+      }
       function loadParagraph(level, para) {
         if (!LEVELS.length) return;
         levelIdx = ((level % LEVELS.length) + LEVELS.length) % LEVELS.length;
-        const list = LEVELS[levelIdx].paragraphs;
-        paraIdx = ((para % list.length) + list.length) % list.length;
-        drill = Array.from(list[paraIdx]);
+        if (levelIdx !== textLevel || !textQueue.length) { textQueue = buildTextQueue(LEVELS[levelIdx]); textLevel = levelIdx; }
+        if (!textQueue.length) return;
+        paraIdx = ((para % textQueue.length) + textQueue.length) % textQueue.length;
+        drill = Array.from(textQueue[paraIdx].text);
         status = drill.map(function () { return null; });
         idx = 0;
         buf = [];
@@ -729,9 +759,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (timerId) { clearInterval(timerId); timerId = null; }
         if (reportOverlay) { reportOverlay.classList.add('hidden'); reportOverlay.classList.remove('flex'); }
         stageTitle.textContent = 'Step 4: Paragraph Typing';
-        stageBadge.textContent = LEVELS[levelIdx].label + ' \u00b7 ' + (paraIdx + 1) + '/' + list.length;
-        const title = (LEVELS[levelIdx].titles || [])[paraIdx] || '';
-        if (paragraphCount) paragraphCount.textContent = (paraIdx + 1) + ' / ' + list.length + (title ? ' · ' + title : '');
+        const title = textQueue[paraIdx].title;
+        stageBadge.textContent = LEVELS[levelIdx].label + ' \u00b7 ' + (paraIdx + 1) + '/' + textQueue.length;
+        if (paragraphCount) paragraphCount.textContent = (paraIdx + 1) + ' / ' + textQueue.length + (title ? ' · ' + title : '');
         document.querySelectorAll('.level-btn').forEach(function (b) {
           const active = Number(b.dataset.level) === levelIdx;
           b.className = active
@@ -880,4 +910,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       loadParagraph(0, 0);
     })();
   </script>
+  <script src="ui-lang.js"></script>
 </body></html>

@@ -220,26 +220,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Words fall in at random times. Type a whole Amharic word before it leaves the screen.</p>
         </div>
         <div class="flex items-center gap-gutter-md tabular-nums">
-          <span class="font-mono text-mono-md text-light-on-surface-variant">Score: <b id="wt-score" class="text-light-primary">0</b></span>
-          <span class="font-mono text-mono-md text-light-on-surface-variant">Level: <b id="wt-level" class="text-light-on-surface">1</b></span>
-          <span class="font-mono text-mono-md text-light-on-surface-variant">Lives: <b id="wt-lives" class="text-light-secondary">♥♥♥</b></span>
-          <span class="font-mono text-mono-md text-light-on-surface-variant">Time: <b id="wt-time" class="text-light-error">30:00</b></span>
-                     <button id="wt-toggle" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-keystroke">Start</button>
-           <button id="wt-restart" type="button" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container transition-colors duration-keystroke">Restart</button>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Score: <b id="wt-score" data-hud="score" class="text-light-primary">0</b></span>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Level: <b id="wt-level" data-hud="level" class="text-light-on-surface">1</b></span>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Accuracy: <b id="wt-acc" data-hud="acc" class="text-light-on-surface">100%</b></span>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Lives: <b id="wt-lives" data-hud="lives" class="text-light-secondary">♥♥♥</b></span>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Time: <b id="wt-time" data-hud="time" class="text-light-error">30:00</b></span>
+                     <button id="wt-toggle" data-game-toggle type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-keystroke">Start</button>
+           <button id="wt-restart" data-game-restart type="button" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container transition-colors duration-keystroke">Restart</button>
         </div>
       </section>
 
-      <section id="wordtris-root" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col items-center">
-        <div id="wt-field" class="relative w-full h-[320px] overflow-hidden rounded-md bg-light-surface"></div>
+      <section id="wordtris-root" data-fidel-game="wordtris" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col items-center">
+        <div id="wt-field" class="relative w-full h-[440px] overflow-hidden rounded-md bg-[#0B1220]">
+          <canvas data-game-canvas tabindex="0" aria-label="Wordtris game field" class="block h-full w-full cursor-pointer outline-none"></canvas>
+        </div>
         <div class="mt-gutter-md">
           <span class="font-label text-label-md text-light-on-surface-variant">Buffer:</span>
-          <span id="wt-buf" class="px-3 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-primary">_</span>
+          <span id="wt-buf" data-hud="buffer" class="px-3 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-primary">_</span>
         </div>
-        <p class="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-center">One word at a time. Up to 3 words can be on screen. A full word gives 200 points.</p>
+        <p class="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-center">Type the word on a block to break it. Blocks that reach the bottom stack up. The game ends when the stack reaches the red line.</p>
       </section>
     </main>
 
   </div>
+  <script src="game-words.js"></script>
   <script src="geez-map.js"></script>
-  <script src="games.js"></script>
+  <script src="engine/engine.js"></script>
+  <script src="engine/typing.js"></script>
+  <script src="engine/wordtris.js"></script>
+  <script src="engine/mount.js"></script>
+  <script src="../ui-lang.js"></script>
 </body></html>

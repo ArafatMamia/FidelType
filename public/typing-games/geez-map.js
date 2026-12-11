@@ -5,9 +5,9 @@ window.GEEZ = (function () {
     const chars = 'abcdefghijklmnopqrstuvwxyz'.split('');
     const keymap = {};
     chars.forEach(function (c) { keymap[c] = [c]; });
-    const enWords = ['water','food','bread','house','road','flower','tree','book','pen','school','go','come','eat','drink','write','read','work','learn','see','hear'];
-    const omWords = ['buna','mana','kara','gadaa','biyya','nama','dubbi','hojii','barumsa','gammachuu','nagaa','fayyaa','jaalala','sabaa','aadaa'];
-    return { allChars: chars, shiftChars: [], keymap: keymap, words: (lang === 'om' ? omWords : enWords) };
+    const fallback = ['water','food','bread','house','road','flower','tree','book','pen','school'];
+    const words = (window.GAME_WORDS && window.GAME_WORDS[lang]) || fallback;
+    return { allChars: chars, shiftChars: [], keymap: keymap, words: words };
   }
   const allChars = ['ሀ','ለ','ሐ','መ','ሠ','ረ','ሰ','ሸ','ቀ','በ','ተ','ቸ','ኀ','ነ','ኘ','አ','ከ','ኸ','ወ','ዐ','ዘ','ዠ','የ','ደ','ጀ','ገ','ጠ','ጨ','ጰ','ጸ','ፀ','ፈ','ፐ'];
   const shiftChars = ['ሐ','ሠ','ሸ','ኀ','ዐ','ዘ','ዠ','ጠ','ጨ','ጸ','ፀ']; // needs shift/2
@@ -51,6 +51,6 @@ window.GEEZ = (function () {
   Object.keys(specialKeymap).forEach(function (ch) { keymap[ch] = specialKeymap[ch]; });
 
   // Wordtris word list (every word must be fully typable with the map above)
-  const amharicWords = ['ቡና','ዳቦ','ውሃ','ቤት','መንገድ','ሰላም','ፍቅር','ጤና','ሥራ','ትምህርት','መጽሐፍ','ጓደኛ','አበባ','ዛፍ','አገር','ሕዝብ','ባህል','ታሪክ'];
+  const amharicWords = (window.GAME_WORDS && window.GAME_WORDS.am) || ['ቡና','ዳቦ','ውሃ','ቤት','መንገድ','ሰላም','ፍቅር','ጤና','ሥራ','ትምህርት'];
   return { allChars: allChars, shiftChars: shiftChars, keymap: keymap, words: amharicWords };
 })();

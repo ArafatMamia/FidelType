@@ -487,7 +487,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         lessonNo = n;
         renderHomeRowSidebar(LESSON_LETTERS[n] || LESSON_LETTERS[1]);
         const forms = syllablesForLesson(n);
-        DRILLS.syllables = mixedDrill(forms, 200, 15);
+        DRILLS.syllables = mixedDrill(forms, 30, 15);
         fullDrill = DRILLS.syllables.slice();
         loadPage(0);
       }
@@ -906,4 +906,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     })();
   </script>
+  <script src="ui-lang.js"></script>
 </body></html>

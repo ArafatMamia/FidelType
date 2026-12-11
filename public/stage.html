@@ -156,7 +156,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
      <script src="stage-db.js"></script>
    <script src="stage-db-en.js"></script>
-   <script src="stage-db-om.js"></script>
+       <script src="stage-db-om.js"></script>
+    <script src="typing-games/game-words.js"></script>
    <script src="lang-gate.js"></script>
   <script>(function(){try{var l=localStorage.getItem('fidelLang');if(l&&l!=='am')document.documentElement.classList.add('nonam');}catch(e){}})();</script>
   <style>
@@ -475,6 +476,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       const COUNTDOWN_SECONDS = (STAGE && STAGE.seconds) || 180;
       const IS_WORDS = !!(STAGE && STAGE.mode === 'words');
+      // Big word pool for this language. It keeps word practice from repeating.
+      const WORD_POOL = (window.GAME_WORDS && window.GAME_WORDS[LANG]) || [];
+      const WORD_SET_SIZE = 30; // words in one practice set
+      const MIN_ITEMS = 20;     // every practice set has at least this many items
 
       // ---- state ----
       let levelIdx = 0;
@@ -495,6 +500,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let completedChars = new Set();
       let queue = [];
       let queueLevel = -1;
+      let textQueue = [];
+      let textLevel = -1;
       let itemIdx = 0;
       let awaiting = false;
 
@@ -763,21 +770,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             : 'level-btn px-3 py-1 rounded text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface border border-light-outline-variant';
         });
       }
+      function shuffledList(list) {
+        const a = list.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      // The stage words come first. Random pool words fill the set. No word repeats.
+      function buildWordQueue(list) {
+        const out = [];
+        const seen = {};
+        function add(w) {
+          if (!w || seen[w] || out.length >= WORD_SET_SIZE) return;
+          seen[w] = true;
+          out.push(w);
+        }
+        shuffledList(list).forEach(add);
+        shuffledList(WORD_POOL).forEach(add);
+        return out;
+      }
+      // A text set always has at least 20 items. Short sets repeat, shuffled,
+      // so the same text never comes twice in a row.
+      function buildTextQueue(level) {
+        const base = (level.items || []).map(function (t, i) {
+          return { text: t, title: ((level.titles || [])[i]) || '' };
+        }).filter(function (x) { return x.text; });
+        if (!base.length) return [];
+        const out = [];
+        const size = Math.max(MIN_ITEMS, base.length);
+        while (out.length < size) {
+          const round = shuffledList(base);
+          if (out.length && round.length > 1 && round[0].text === out[out.length - 1].text) {
+            round.push(round.shift());
+          }
+          for (let i = 0; i < round.length && out.length < size; i++) out.push(round[i]);
+        }
+        return out;
+      }
       function loadParagraph(level, para) {
         if (!LEVELS.length) return;
         levelIdx = ((level % LEVELS.length) + LEVELS.length) % LEVELS.length;
         const list = LEVELS[levelIdx].items;
         if (timerId) { clearInterval(timerId); timerId = null; }
         if (IS_WORDS) {
-          if (levelIdx !== queueLevel || !queue.length) { queue = list.slice(); queueLevel = levelIdx; }
+          if (levelIdx !== queueLevel || !queue.length) { queue = buildWordQueue(list); queueLevel = levelIdx; }
           itemIdx = ((para % queue.length) + queue.length) % queue.length;
           drill = Array.from(queue[itemIdx]);
           if (paragraphCount) paragraphCount.textContent = (itemIdx + 1) + ' / ' + queue.length + ' · ' + queue[itemIdx];
         } else {
-          paraIdx = ((para % list.length) + list.length) % list.length;
-          drill = Array.from(list[paraIdx]);
-          const title = (LEVELS[levelIdx].titles || [])[paraIdx] || '';
-          if (paragraphCount) paragraphCount.textContent = (paraIdx + 1) + ' / ' + list.length + (title ? ' · ' + title : '');
+          if (levelIdx !== textLevel || !textQueue.length) { textQueue = buildTextQueue(LEVELS[levelIdx]); textLevel = levelIdx; }
+          if (!textQueue.length) return;
+          paraIdx = ((para % textQueue.length) + textQueue.length) % textQueue.length;
+          const item = textQueue[paraIdx];
+          drill = Array.from(item.text);
+          if (paragraphCount) paragraphCount.textContent = (paraIdx + 1) + ' / ' + textQueue.length + (item.title ? ' · ' + item.title : '');
         }
         status = drill.map(function () { return null; });
         idx = 0;
@@ -973,4 +1021,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       loadParagraph(0, 0);
     })();
   </script>
+  <script src="ui-lang.js"></script>
 </body></html>

@@ -472,17 +472,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return list.slice(0, count);
       }
       function newMixedDrill(step) {
-        if (step === 'letters') return mixedDrill(toChars(DRILL_STRINGS.letters), 200, 15);
-        if (step === 'syllables') return mixedDrill(toChars(DRILL_STRINGS.syllables), 200, 15);
+        if (step === 'letters') return mixedDrill(toChars(DRILL_STRINGS.letters), 30, 15);
+        if (step === 'syllables') return mixedDrill(toChars(DRILL_STRINGS.syllables), 30, 15);
         return (DRILLS[step] || []).slice();
       }
       DRILLS.letters = newMixedDrill('letters');
       DRILLS.syllables = newMixedDrill('syllables');
-      // syllables exercise: 200 random syllables
-      (function () { var base = DRILL_STRINGS.syllables; var s = "";
-        for (var i = 0; i < 200; i++) s += base.charAt(Math.floor(Math.random() * base.length));
-        DRILLS.syllables = toChars(s);
-      })();
 
       // ---- state ----
       const PAGE_SIZES = { letters: 15, syllables: 15 };
@@ -897,4 +892,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     })();
   </script>
+  <script src="ui-lang.js"></script>
 </body></html>

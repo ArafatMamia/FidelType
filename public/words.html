@@ -154,6 +154,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body { font-family: 'Geist', 'Noto Sans Ethiopic', sans-serif; }
     .font-ethiopic { font-family: 'Noto Sans Ethiopic', 'Geist', sans-serif; }
   </style>
+  <script src="typing-games/game-words.js"></script>
   <script src="word-db.js"></script>
 <script src="lang-gate.js"></script>
   <script>(function(){try{var l=localStorage.getItem('fidelLang');if(l&&l!=='am')document.documentElement.classList.add('nonam');}catch(e){}})();</script>
@@ -267,6 +268,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <button type="button" data-level="0" class="level-btn px-3 py-1 rounded bg-light-surface-container-lowest text-light-primary font-body text-label-md border border-light-primary">Beginner</button>
               <button type="button" data-level="1" class="level-btn px-3 py-1 rounded text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface border border-light-outline-variant">Intermediate</button>
               <button type="button" data-level="2" class="level-btn px-3 py-1 rounded text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface border border-light-outline-variant">Advanced</button>
+              <button type="button" data-level="3" class="level-btn px-3 py-1 rounded text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface border border-light-outline-variant">500 Words</button>
             </div>
             <span id="word-count" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">1 / 20</span>
           </div>
@@ -458,7 +460,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let elapsed = 0;
 
       // ---- Stage 3: word practice state ----
-      const SHORT_LEVEL_IDS = ['sw-beginner', 'sw-intermediate', 'sw-advanced'];
+      const SHORT_LEVEL_IDS = ['sw-beginner', 'sw-intermediate', 'sw-advanced', 'sw-500'];
       const WORD_LEVELS = (window.FIDEL_WORD_DB || []).filter(function (lv) {
         return lv && lv.words && lv.words.length && SHORT_LEVEL_IDS.indexOf(lv.id) >= 0;
       });
@@ -657,7 +659,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       function startWordLevel(n) {
         levelIdx = ((n % WORD_LEVELS.length) + WORD_LEVELS.length) % WORD_LEVELS.length;
-        queue = shuffled(WORD_LEVELS[levelIdx].words.filter(wordIsTypable));
+        const pool = WORD_LEVELS[levelIdx].words.filter(wordIsTypable);
+        // Keep a set short: 30 words, taken at random so words repeat little.
+        queue = shuffled(pool).slice(0, Math.min(30, pool.length));
         levelTotal = queue.length;
         wordNumber = 0;
       }
@@ -769,7 +773,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (timerId) { clearInterval(timerId); timerId = null; }
         if (currentStep === 'words' && WORD_LEVELS.length) {
           typedChars = [];
-          startWordLevel(initialLevelIdx);
+          startWordLevel(levelIdx);
           nextWord();
           updateLevelButtons();
           updateWordCount();
@@ -786,7 +790,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function setStep(step) {
         currentStep = step;
-        drill = (DRILLS[step] || DRILLS.letters).slice();
+        const base = DRILLS[step] || DRILLS.letters;
+        drill = [];
+        while (drill.length < 30) drill = drill.concat(shuffled(base));
+        drill = drill.slice(0, 30);
         stageTitle.textContent = 'Step: ' + step.charAt(0).toUpperCase() + step.slice(1);
         stageBadge.textContent = drill.length + ' items';
         resetDrill();
@@ -915,4 +922,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     })();
   </script>
+  <script src="ui-lang.js"></script>
 </body></html>

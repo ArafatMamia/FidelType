@@ -220,30 +220,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Clouds drift in at random times. Type a Fidel before its cloud leaves the sky.</p>
         </div>
         <div class="flex items-center gap-gutter-md tabular-nums">
-          <span class="font-mono text-mono-md text-light-on-surface-variant">Score: <b id="cd-score" class="text-light-primary">0</b></span>
-          <span class="font-mono text-mono-md text-light-on-surface-variant">Level: <b id="cd-level" class="text-light-on-surface">1</b></span>
-          <span class="font-mono text-mono-md text-light-on-surface-variant">Accuracy: <b id="cd-acc" class="text-light-on-surface">100%</b></span>
-          <span class="font-mono text-mono-md text-light-on-surface-variant">Lives: <b id="cd-lives" class="text-light-secondary">♥♥♥</b></span>
-          <span class="font-mono text-mono-md text-light-on-surface-variant">Time: <b id="cd-time" class="text-light-error">30:00</b></span>
-                     <button id="cd-toggle" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-keystroke">Start</button>
-           <button id="cd-restart" type="button" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container transition-colors duration-keystroke">Restart</button>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Score: <b id="cd-score" data-hud="score" class="text-light-primary">0</b></span>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Level: <b id="cd-level" data-hud="level" class="text-light-on-surface">1</b></span>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Accuracy: <b id="cd-acc" data-hud="acc" class="text-light-on-surface">100%</b></span>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Lives: <b id="cd-lives" data-hud="lives" class="text-light-secondary">♥♥♥</b></span>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Time: <b id="cd-time" data-hud="time" class="text-light-error">30:00</b></span>
+                     <button id="cd-toggle" data-game-toggle type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-keystroke">Start</button>
+           <button id="cd-restart" data-game-restart type="button" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container transition-colors duration-keystroke">Restart</button>
         </div>
       </section>
 
-      <section id="clouds-root" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col">
-        <div id="cd-sky" style="position:relative;height:320px;border-radius:12px;overflow:hidden;background:linear-gradient(#EAF2FF,#F8F9FB);border:1px solid #C4C6D3;">
+      <section id="clouds-root" data-fidel-game="clouds" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col">
+        <div id="cd-sky" style="position:relative;height:420px;border-radius:12px;overflow:hidden;background:linear-gradient(#1E5AA8,#CFE6FF);border:1px solid #C4C6D3;">
+          <canvas data-game-canvas tabindex="0" aria-label="Clouds game sky" class="block h-full w-full cursor-pointer outline-none"></canvas>
         </div>
 
         <div class="mt-gutter-md text-center">
           <span class="font-label text-label-md text-light-on-surface-variant">Buffer:</span>
-          <span id="cd-buf" class="px-3 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-primary">_</span>
+          <span id="cd-buf" data-hud="buffer" class="px-3 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-primary">_</span>
         </div>
 
-        <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant text-center">One Fidel at a time. Up to 4 clouds can be on screen. A cloud that leaves the sky costs one life.</p>
+        <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant text-center">Up to 6 clouds can be on screen. A cloud that leaves the sky costs one life.</p>
       </section>
     </main>
 
   </div>
+  <script src="game-words.js"></script>
   <script src="geez-map.js"></script>
-  <script src="games.js"></script>
+  <script src="engine/engine.js"></script>
+  <script src="engine/typing.js"></script>
+  <script src="engine/clouds.js"></script>
+  <script src="engine/mount.js"></script>
+  <script src="../ui-lang.js"></script>
 </body></html>

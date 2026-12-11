@@ -52,6 +52,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <main class="flex-1 max-w-[720px] w-full mx-auto px-6 py-12 flex flex-col gap-8">
+      <div id="lang-step" class="flex flex-col gap-8">
       <div class="flex flex-col gap-2 text-center">
         <h1 class="font-headline text-3xl text-light-on-surface">Choose your language</h1>
         <p class="font-body text-base text-light-on-surface-variant">Pick a language. The typing lessons will use it.</p>
@@ -74,19 +75,66 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-body text-sm text-light-on-surface-variant">Afaan Oromoo</span>
         </button>
       </div>
+      </div>
+
+      <div id="ui-step" class="hidden flex-col gap-8">
+        <div class="flex flex-col gap-2 text-center">
+          <h1 class="font-headline text-3xl text-light-on-surface">Choose the website language</h1>
+          <p class="font-body text-base text-light-on-surface-variant">Pick the language for the site text: English or Amharic.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" data-ui-lang="en" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-2 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="font-headline text-3xl text-light-primary">EN</span>
+            <span class="font-headline text-lg text-light-on-surface">English</span>
+            <span class="font-body text-sm text-light-on-surface-variant">English text</span>
+          </button>
+          <button type="button" data-ui-lang="am" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-2 hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="font-ethiopic text-3xl text-light-primary">አማ</span>
+            <span class="font-headline text-lg text-light-on-surface">አማርኛ</span>
+            <span class="font-body text-sm text-light-on-surface-variant">የአማርኛ ጽሑፍ</span>
+          </button>
+        </div>
+        <button type="button" id="ui-back" class="self-center px-5 py-2 rounded border border-light-outline-variant font-body text-sm text-light-on-surface hover:bg-light-surface-container transition-colors">Back</button>
+      </div>
     </main>
   </div>
 
+  <script src="ui-lang.js"></script>
   <script>
     (function () {
       const params = new URLSearchParams(location.search);
       const next = params.get('next') || 'index.html';
+      const langStep = document.getElementById('lang-step');
+      const uiStep = document.getElementById('ui-step');
+
+      // After the site text language is picked, go to the chosen page.
+      window.FIDEL_UI_AFTER = function () { location.href = next; };
+
       document.querySelectorAll('.lang-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           localStorage.setItem('fidelLang', btn.dataset.lang);
+          // Amharic also asks for the site text language. Other languages go on.
+          if (btn.dataset.lang === 'am' && uiStep) {
+            langStep.classList.add('hidden');
+            langStep.classList.remove('flex');
+            uiStep.classList.remove('hidden');
+            uiStep.classList.add('flex');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
           location.href = next;
         });
       });
+
+      const back = document.getElementById('ui-back');
+      if (back) {
+        back.addEventListener('click', function () {
+          uiStep.classList.add('hidden');
+          uiStep.classList.remove('flex');
+          langStep.classList.remove('hidden');
+          langStep.classList.add('flex');
+        });
+      }
     })();
   </script>
 </body></html>

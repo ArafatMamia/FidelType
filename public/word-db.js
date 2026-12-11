@@ -151,5 +151,11 @@ window.FIDEL_WORD_DB = [
       'ፍቅር',     // love
       'ጤና'       // health
     ]
+  },
+  {
+    id: 'sw-500',
+    label: '500 Words',
+    // The full Amharic word pool, shared with the games.
+    words: (window.GAME_WORDS && window.GAME_WORDS.am) || []
   }
 ];
