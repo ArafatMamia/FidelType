@@ -152,16 +152,6 @@ export default function SpeedTestPage() {
 
         <div className="flex flex-wrap items-center gap-gutter-sm">
           <select
-            aria-label="Select language"
-            value={lang}
-            onChange={function (e) { const v = e.target.value; setLang(v); if (typeof window !== 'undefined') window.localStorage.setItem('fidelLang', v); setPassage(0); reset(); }}
-            className="rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md py-2 pl-3 pr-8"
-          >
-            <option value="am">Amharic</option>
-            <option value="en">English</option>
-            <option value="om">Afaan Oromo</option>
-          </select>
-          <select
             aria-label="Select passage"
             value={passage}
             onChange={function (e) { setPassage(Number(e.target.value)); reset(); }}

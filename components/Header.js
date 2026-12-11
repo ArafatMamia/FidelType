@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 const allLinks = [
@@ -12,13 +11,11 @@ const allLinks = [
 ];
 
 export default function Header() {
-  const pathname = usePathname() || '';
-  const [lang, setLang] = useState(function () {
-    if (typeof window === 'undefined') return 'am';
-    return localStorage.getItem('fidelLang') || 'am';
-  });
+  const [lang, setLang] = useState('am');
+  const [mounted, setMounted] = useState(false);
 
   useEffect(function () {
+    setMounted(true);
     var l = localStorage.getItem('fidelLang');
     if (!l) {
       window.location.replace('/language.html?next=' + encodeURIComponent(window.location.pathname + window.location.search));
@@ -27,9 +24,7 @@ export default function Header() {
     setLang(l);
   }, []);
 
-  const links = lang === 'am'
-    ? allLinks
-    : allLinks.filter(function (l) { return l.label !== 'Keyboard Guide'; });
+  const links = allLinks;
 
   return (
     <header className="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
@@ -46,17 +41,12 @@ export default function Header() {
 
         <nav aria-label="Primary workspaces" className="hidden md:flex items-center p-1 rounded-md bg-light-surface-container border border-light-outline-variant gap-1">
           {links.map(function (link) {
-            const active = link.href === '/games' ? pathname.startsWith('/games') : pathname === link.href;
             return (
               <Link
                 key={link.label}
                 href={link.href}
-                aria-current={active ? 'page' : undefined}
                 className={
-                  'inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-label-lg transition-colors duration-keystroke ' +
-                  (active
-                    ? 'bg-light-surface-container-lowest text-light-primary'
-                    : 'text-light-on-surface-variant hover:text-light-on-surface')
+                  'inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-label-lg transition-colors duration-keystroke text-light-on-surface-variant hover:text-light-on-surface '
                 }
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -68,26 +58,28 @@ export default function Header() {
           })}
         </nav>
 
-        <div role="tablist" aria-label="Keyboard input method" className="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1">
-          <button role="tab" aria-selected={true} className="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md">
-            <span>{lang === 'am' ? 'Phonetic' : (lang === 'om' ? 'Oromic' : 'English')}</span>
-          </button>
-          <button role="tab" aria-selected={false} className="px-3 py-1 rounded-full text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface">
-            <span>Native</span>
-          </button>
-        </div>
-        <a
-          href="/language.html"
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors"
-        >
-          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
-          <span>Change language</span>
-        </a>
-        <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container tabular-nums">
-          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-            local_fire_department
-          </span>
-          <span className="font-mono text-mono-md">7d</span>
+        <div className="flex items-center gap-gutter-sm">
+          <div role="tablist" aria-label="Keyboard input method" className="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1">
+            <button role="tab" aria-selected={true} className="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md min-w-[84px] text-center">
+              <span>{!mounted ? 'Phonetic' : (lang === 'am' ? 'Phonetic' : (lang === 'om' ? 'Oromic' : 'English'))}</span>
+            </button>
+            <button role="tab" aria-selected={false} className="px-3 py-1 rounded-full text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface">
+              <span>Native</span>
+            </button>
+          </div>
+          <a
+            href="/language.html"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors"
+          >
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+            <span>Change language</span>
+          </a>
+          <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container tabular-nums">
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+              local_fire_department
+            </span>
+            <span className="font-mono text-mono-md">7d</span>
+          </div>
         </div>
       </div>
     </header>

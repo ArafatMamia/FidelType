@@ -2,16 +2,16 @@
   var lang = localStorage.getItem('fidelLang');
   if (!lang) {
     var next = location.pathname + location.search;
-    location.replace('language.html?next=' + encodeURIComponent(next));
+    location.replace('/language.html?next=' + encodeURIComponent(next));
     return;
   }
   // These pages contain Amharic-only practice content.
-  var amOnly = /\/(typing-lesson|syllables|words|paragraphs|lesson-\d+|KeyboardLayoutGuide)\.html$/.test(location.pathname);
+  var amOnly = /\/(typing-lesson|syllables|words|paragraphs|lesson-\d+)\.html$/.test(location.pathname);
   if (amOnly && lang !== 'am') {
-    var target = 'stage.html?s=5';
-    if (/\/(typing-lesson|syllables|lesson-\d+|KeyboardLayoutGuide)\.html$/.test(location.pathname)) target = 'stage.html?s=1';
-    else if (/\/words\.html$/.test(location.pathname)) target = 'stage.html?s=3';
-    else if (/\/paragraphs\.html$/.test(location.pathname)) target = 'stage.html?s=4';
+    var target = '/stage.html?s=5';
+    if (/\/(typing-lesson|syllables|lesson-\d+)\.html$/.test(location.pathname)) target = '/stage.html?s=1';
+    else if (/\/words\.html$/.test(location.pathname)) target = '/stage.html?s=3';
+    else if (/\/paragraphs\.html$/.test(location.pathname)) target = '/stage.html?s=4';
     location.replace(target);
   }
 
@@ -19,9 +19,8 @@
   window.PHONETIC_LABEL = phoneticLabel;
 
   function applyAll() {
-    // Hide links to Amharic-only pages when another language is selected.
+    // Hide Amharic-only content when another language is selected.
     if (lang && lang !== 'am') {
-      document.querySelectorAll('a[href*="KeyboardLayoutGuide"]').forEach(function (a) { a.style.display = 'none'; });
       document.querySelectorAll('[aria-label="Amharic virtual keyboard"]').forEach(function (e) { e.style.display = 'none'; });
       document.querySelectorAll('[aria-label="QWERTY virtual keyboard"]').forEach(function (e) { e.style.display = ''; });
       var hr = document.getElementById('home-row-grid');

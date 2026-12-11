@@ -17,10 +17,12 @@
   vertical-align: middle;
 }
 
+.material-symbols-outlined.text-\[18px\] { font-size: 18px; }
+.material-symbols-outlined.text-\[16px\] { font-size: 16px; }
+
 html {
   overflow-y: scroll;
 }
-
 body {
   font-family: 'Geist', 'Noto Sans Ethiopic', sans-serif;
   background: #f8f9fb;

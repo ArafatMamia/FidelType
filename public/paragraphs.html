@@ -148,11 +148,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .material-symbols-outlined.text-\[18px\] { font-size: 18px; }
+    .material-symbols-outlined.text-\[16px\] { font-size: 16px; }
+    html { overflow-y: scroll; }
     body { font-family: 'Geist', 'Noto Sans Ethiopic', sans-serif; }
     .font-ethiopic { font-family: 'Noto Sans Ethiopic', 'Geist', sans-serif; }
   </style>
   <script src="paragraph-db.js"></script>
 <script src="lang-gate.js"></script>
+  <script>(function(){try{var l=localStorage.getItem('fidelLang');if(l&&l!=='am')document.documentElement.classList.add('nonam');}catch(e){}})();</script>
+  <style>
+    html.nonam .am-kb, html.nonam [aria-label="Amharic virtual keyboard"] { display: none !important; }
+    html:not(.nonam) .qwerty-kb, html:not(.nonam) [aria-label="QWERTY virtual keyboard"] { display: none !important; }
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface antialiased">
   <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -180,7 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </a><a href="/games" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_esports</span>
             <span data-design-text-token="label-lg">Games</span>
-          </a><a href="../keyboard-layout-guide/KeyboardLayoutGuide.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          </a><a href="../keyboard-layout-guide/KeyboardLayoutGuide.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke kb-guide-link">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
             <span data-design-text-token="label-lg">Keyboard Guide</span>
           </a></nav>
@@ -188,7 +196,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Right Controls: Input Method Switcher + Streak -->
         <div class="flex items-center gap-gutter-sm">
           <div role="tablist" aria-label="Keyboard input method" class="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
-            <button role="tab" id="mode-phonetic" aria-selected="true" class="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md transition-colors duration-keystroke">
+            <button role="tab" id="mode-phonetic" aria-selected="true" class="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md transition-colors duration-keystroke min-w-[84px] text-center">
               <span data-design-text-token="label-md">GeezIME</span>
             </button>
             <button role="tab" id="mode-native" aria-selected="false" class="px-3 py-1 rounded-full text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface transition-colors duration-keystroke">
