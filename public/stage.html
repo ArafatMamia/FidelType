@@ -343,6 +343,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center items-end pr-16 overflow-hidden" aria-hidden="true">
             <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzLx6_pPGa41OXOQe3MD0OHY7HPmmmEzzdap3RHdpbkNXuuMEhO4YkYzNtezeyXyLhVbmbKPzsCAxY6TKhDjpYtZBQ05A5aEzLUSw7J-2RnRFBt-tNvtCiw9MK1Qqttnwy_hMGTOl6XFe7WlKtsLdg3WHiMAkdY5eMBaL74k-bxiw9Gbt4xU7XcK0CBeu5i88rmJIuuqde05-Jk_kGQImzKMb7USsQ4ao_9FdJRFW4HOONysQqugLdhLGphlpK" alt class="w-[760px] max-w-none h-auto mix-blend-multiply opacity-50 -mb-12">
           </div>
+        </div>
 
 
         <div class="relative overflow-hidden bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-2 select-none qwerty-kb" aria-label="QWERTY virtual keyboard">
@@ -355,7 +356,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center items-end pr-16 overflow-hidden" aria-hidden="true">
             <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzLx6_pPGa41OXOQe3MD0OHY7HPmmmEzzdap3RHdpbkNXuuMEhO4YkYzNtezeyXyLhVbmbKPzsCAxY6TKhDjpYtZBQ05A5aEzLUSw7J-2RnRFBt-tNvtCiw9MK1Qqttnwy_hMGTOl6XFe7WlKtsLdg3WHiMAkdY5eMBaL74k-bxiw9Gbt4xU7XcK0CBeu5i88rmJIuuqde05-Jk_kGQImzKMb7USsQ4ao_9FdJRFW4HOONysQqugLdhLGphlpK" alt class="w-[760px] max-w-none h-auto mix-blend-multiply opacity-50 -mb-12">
           </div>
-        </div>
         </div>
       </section>
     </main>
@@ -932,13 +932,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           mistakes++;
           status[idx] = 'bad';
           buf = [];
-          // In Chapter 2 and 3, a wrong key does not move to the next letter.
-          const strictStage = (STAGE.chapter === 2 || STAGE.chapter === 3);
-          if (strictStage) {
-            const ac = document.getElementById('active-char');
-            if (ac) { ac.classList.add('bg-light-error-container', 'text-light-error'); setTimeout(function(){ ac.classList.remove('bg-light-error-container','text-light-error'); }, 200); }
-          }
-          if (!strictStage) { idx++; }
+          // A wrong key does not move to the next letter.
+          const ac = document.getElementById('active-char');
+          if (ac) { ac.classList.add('bg-light-error-container', 'text-light-error'); setTimeout(function(){ ac.classList.remove('bg-light-error-container','text-light-error'); }, 200); }
         } else if (buf.length === seq.length) {
           correct++;
           status[idx] = 'ok';

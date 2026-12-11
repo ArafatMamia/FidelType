@@ -430,9 +430,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
       Object.keys(DRILL_STRINGS).forEach(function (k) { DRILLS[k] = toChars(DRILL_STRINGS[k]); });
 
+      // Even mix: each run holds the same number of every letter, in a new random order.
+      function mixedDrill(chars, count, pageSize) {
+        const unique = chars.filter(function (ch, i) { return chars.indexOf(ch) === i; });
+        const size = Math.max(1, pageSize || 15);
+        const list = [];
+        while (list.length < count) {
+          const base = Math.floor(size / unique.length);
+          const extra = size % unique.length;
+          const pool = unique.slice();
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+          }
+          const bag = [];
+          pool.forEach(function (ch, i) {
+            const n = base + (i < extra ? 1 : 0);
+            for (let k = 0; k < n; k++) bag.push(ch);
+          });
+          for (let i = bag.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = bag[i]; bag[i] = bag[j]; bag[j] = t;
+          }
+          // Do not repeat a syllable at the page join.
+          if (list.length && bag[0] === list[list.length - 1]) {
+            for (let j = 1; j < bag.length; j++) {
+              if (bag[j] !== bag[0]) { const t = bag[0]; bag[0] = bag[j]; bag[j] = t; break; }
+            }
+          }
+          for (let i = 0; i < bag.length; i++) list.push(bag[i]);
+        }
+        // Do not put the same syllable side by side.
+        for (let i = 1; i < list.length; i++) {
+          if (list[i] === list[i - 1]) {
+            for (let j = i + 1; j < list.length; j++) {
+              if (list[j] !== list[i] && list[j] !== list[i - 1]) {
+                const t = list[i]; list[i] = list[j]; list[j] = t;
+                break;
+              }
+            }
+          }
+        }
+        return list.slice(0, count);
+      }
+      function newMixedDrill(step) {
+        const base = DRILLS[step] || DRILLS.letters;
+        if (step === 'letters' || step === 'syllables') return mixedDrill(base, base.length, base.length);
+        return base.slice();
+      }
+
       // ---- state ----
       let currentStep = 'letters';
-      let drill = DRILLS.letters.slice();
+      let drill = newMixedDrill('letters');
       let idx = 0;
       let buf = [];
       let pendingAdvance = false;
@@ -664,6 +713,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         timerId = setInterval(tick, 500);
       }
       function resetDrill() {
+        // New order on every restart for letters and syllables.
+        if (currentStep === 'letters' || currentStep === 'syllables') drill = mixedDrill(drill, drill.length, drill.length);
         idx = 0; buf = []; correct = 0; errors = 0; started = false; finished = false; elapsed = 0; completedChars = new Set(); pendingAdvance = false;
         if (timerId) { clearInterval(timerId); timerId = null; }
         renderPrompt();
@@ -678,7 +729,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function setStep(step) {
         currentStep = step;
-        drill = (DRILLS[step] || DRILLS.letters).slice();
+        drill = newMixedDrill(step);
         stageTitle.textContent = 'Step: ' + step.charAt(0).toUpperCase() + step.slice(1);
         stageBadge.textContent = drill.length + ' items';
         resetDrill();

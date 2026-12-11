@@ -439,13 +439,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         return out;
       }
+      let lessonNo = 1;
+      // Even mix: each page holds the same number of every syllable, in a new random order.
+      function mixedDrill(chars, count, pageSize) {
+        const unique = chars.filter(function (ch, i) { return chars.indexOf(ch) === i; });
+        const size = Math.max(1, pageSize || 15);
+        const list = [];
+        while (list.length < count) {
+          const base = Math.floor(size / unique.length);
+          const extra = size % unique.length;
+          const pool = unique.slice();
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+          }
+          const bag = [];
+          pool.forEach(function (ch, i) {
+            const n = base + (i < extra ? 1 : 0);
+            for (let k = 0; k < n; k++) bag.push(ch);
+          });
+          for (let i = bag.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = bag[i]; bag[i] = bag[j]; bag[j] = t;
+          }
+          // Do not repeat a syllable at the page join.
+          if (list.length && bag[0] === list[list.length - 1]) {
+            for (let j = 1; j < bag.length; j++) {
+              if (bag[j] !== bag[0]) { const t = bag[0]; bag[0] = bag[j]; bag[j] = t; break; }
+            }
+          }
+          for (let i = 0; i < bag.length; i++) list.push(bag[i]);
+        }
+        // Do not put the same syllable side by side.
+        for (let i = 1; i < list.length; i++) {
+          if (list[i] === list[i - 1]) {
+            for (let j = i + 1; j < list.length; j++) {
+              if (list[j] !== list[i] && list[j] !== list[i - 1]) {
+                const t = list[i]; list[i] = list[j]; list[j] = t;
+                break;
+              }
+            }
+          }
+        }
+        return list.slice(0, count);
+      }
       function buildLesson(n) {
+        lessonNo = n;
         renderHomeRowSidebar(LESSON_LETTERS[n] || LESSON_LETTERS[1]);
         const forms = syllablesForLesson(n);
-        const base = forms.join("");
-        let s = "";
-        for (let i = 0; i < 200; i++) s += base.charAt(Math.floor(Math.random() * base.length));
-        DRILLS.syllables = toChars(s);
+        DRILLS.syllables = mixedDrill(forms, 200, 15);
         fullDrill = DRILLS.syllables.slice();
         loadPage(0);
       }
@@ -724,7 +766,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function resetDrill() {
         if (typeof PAGINATED !== "undefined" && PAGINATED[currentStep]) { loadPage(0); }
-        else if (typeof PAGE_SIZE !== "undefined") { loadPage(0); }
+        else if (typeof PAGE_SIZE !== "undefined") { buildLesson(lessonNo); }
         else { resetTyping(); }
       }
       function loadPage(p) {

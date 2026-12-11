@@ -856,8 +856,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           errors++;
           mistakes++;
           status[idx] = 'bad';
-          idx++;
           buf = [];
+          // A wrong key does not move to the next letter.
+          const ac = document.getElementById('active-char');
+          if (ac) { ac.classList.add('bg-light-error-container', 'text-light-error'); setTimeout(function(){ ac.classList.remove('bg-light-error-container','text-light-error'); }, 200); }
         } else if (buf.length === seq.length) {
           correct++;
           status[idx] = 'ok';

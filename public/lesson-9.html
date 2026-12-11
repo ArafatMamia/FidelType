@@ -428,11 +428,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         paragraphs: 'ፀፈፐፀፈፐፀፈፐፀፈፐ'
       };
       Object.keys(DRILL_STRINGS).forEach(function (k) { DRILLS[k] = toChars(DRILL_STRINGS[k]); });
-      // writing exercise: the 4 letters of this lesson, in random order, 100 times
-      (function () { var base = DRILL_STRINGS.letters; var s = "";
-        for (var i = 0; i < 200; i++) s += base.charAt(Math.floor(Math.random() * base.length));
-        DRILLS.letters = toChars(s);
-      })();
+      // Even mix: each page holds the same number of every letter, in a new random order.
+      function mixedDrill(chars, count, pageSize) {
+        const unique = chars.filter(function (ch, i) { return chars.indexOf(ch) === i; });
+        const size = Math.max(1, pageSize || 15);
+        const list = [];
+        while (list.length < count) {
+          const base = Math.floor(size / unique.length);
+          const extra = size % unique.length;
+          const pool = unique.slice();
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+          }
+          const bag = [];
+          pool.forEach(function (ch, i) {
+            const n = base + (i < extra ? 1 : 0);
+            for (let k = 0; k < n; k++) bag.push(ch);
+          });
+          for (let i = bag.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = bag[i]; bag[i] = bag[j]; bag[j] = t;
+          }
+          // Do not repeat a letter at the page join.
+          if (list.length && bag[0] === list[list.length - 1]) {
+            for (let j = 1; j < bag.length; j++) {
+              if (bag[j] !== bag[0]) { const t = bag[0]; bag[0] = bag[j]; bag[j] = t; break; }
+            }
+          }
+          for (let i = 0; i < bag.length; i++) list.push(bag[i]);
+        }
+        // Do not put the same letter side by side.
+        for (let i = 1; i < list.length; i++) {
+          if (list[i] === list[i - 1]) {
+            for (let j = i + 1; j < list.length; j++) {
+              if (list[j] !== list[i] && list[j] !== list[i - 1]) {
+                const t = list[i]; list[i] = list[j]; list[j] = t;
+                break;
+              }
+            }
+          }
+        }
+        return list.slice(0, count);
+      }
+      function newMixedDrill(step) {
+        if (step === 'letters') return mixedDrill(toChars(DRILL_STRINGS.letters), 200, 15);
+        if (step === 'syllables') return mixedDrill(toChars(DRILL_STRINGS.syllables), 200, 15);
+        return (DRILLS[step] || []).slice();
+      }
+      DRILLS.letters = newMixedDrill('letters');
+      DRILLS.syllables = newMixedDrill('syllables');
       // syllables exercise: 200 random syllables
       (function () { var base = DRILL_STRINGS.syllables; var s = "";
         for (var i = 0; i < 200; i++) s += base.charAt(Math.floor(Math.random() * base.length));
@@ -690,7 +735,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function resetDrill() {
-        if (typeof PAGINATED !== "undefined" && PAGINATED[currentStep]) { loadPage(0); }
+        if (typeof PAGINATED !== "undefined" && PAGINATED[currentStep]) {
+          // New order on every restart.
+          if (currentStep === 'letters' || currentStep === 'syllables') {
+            DRILLS[currentStep] = newMixedDrill(currentStep);
+            fullDrills[currentStep] = DRILLS[currentStep].slice();
+          }
+          loadPage(0);
+        }
         else if (typeof PAGE_SIZE !== "undefined") { loadPage(0); }
         else { resetTyping(); }
       }
