@@ -15,7 +15,7 @@
     location.replace(target);
   }
 
-  var phoneticLabel = (lang === 'en') ? 'English' : (lang === 'om') ? 'Oromic' : 'Phonetic';
+  var phoneticLabel = (lang === 'en') ? 'English' : (lang === 'om') ? 'Oromic' : 'GeezIME';
   window.PHONETIC_LABEL = phoneticLabel;
 
   function applyAll() {

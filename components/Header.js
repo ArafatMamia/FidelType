@@ -13,17 +13,16 @@ const allLinks = [
 
 export default function Header() {
   const pathname = usePathname();
-  const [lang, setLang] = useState('am');
-  const [mounted, setMounted] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [modeLabel, setModeLabel] = useState('GeezIME');
 
   useEffect(function () {
-    setMounted(true);
-    var l = localStorage.getItem('fidelLang');
-    if (!l) {
+    if (!localStorage.getItem('fidelLang')) {
       window.location.replace('/index.html?next=' + encodeURIComponent(window.location.pathname + window.location.search));
       return;
     }
-    setLang(l);
+    var lang = localStorage.getItem('fidelLang');
+    setModeLabel(lang === 'en' ? 'English' : lang === 'om' ? 'Oromic' : 'GeezIME');
   }, []);
 
   return (
@@ -46,34 +45,32 @@ export default function Header() {
               <Link
                 key={link.label}
                 href={link.href}
+                aria-label={link.label}
                 aria-current={active ? 'page' : undefined}
                 className={
-                  'inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded transition-colors duration-keystroke ' +
                   (active
-                    ? 'bg-light-surface-container-lowest text-light-primary font-body text-label-lg'
-                    : 'text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg')
+                    ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-body text-label-lg transition-colors duration-keystroke'
+                    : 'inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke')
                 }
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   {link.icon}
                 </span>
-                <span>{link.label}</span>
+                <span className="hidden xl:inline">{link.label}</span>
               </Link>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-gutter-sm">
-          {mounted && lang === 'am' ? (
-            <div role="tablist" aria-label="Keyboard input method" className="hidden sm:inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1">
-              <button role="tab" aria-selected={true} className="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md min-w-[84px] text-center">
-                <span>GeezIME</span>
-              </button>
-              <button role="tab" aria-selected={false} className="px-3 py-1 rounded-full text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface">
-                <span>Native</span>
-              </button>
-            </div>
-          ) : null}
+          <div role="tablist" aria-label="Keyboard input method" className="header-mode-toggle hidden sm:inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1">
+            <button role="tab" id="mode-phonetic" aria-selected={true} className="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md min-w-[84px] text-center">
+              <span data-design-text-token="label-md">{modeLabel}</span>
+            </button>
+            <button role="tab" id="mode-native" aria-selected={false} className="px-3 py-1 rounded-full text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface">
+              <span data-design-text-token="label-md">Native</span>
+            </button>
+          </div>
           <a
             href="/index.html"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors"
@@ -81,7 +78,29 @@ export default function Header() {
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
             <span>Change language</span>
           </a>
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-panel"
+            aria-label="Toggle navigation menu"
+            onClick={function () { setMenuOpen(!menuOpen); }}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors"
+          >
+            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
         </div>
+      </div>
+      <div id="mobile-nav-panel" className={(menuOpen ? '' : 'hidden ') + 'md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin py-gutter-md'}>
+        <nav aria-label="Mobile workspaces" className="flex flex-col gap-gutter-sm">
+          {allLinks.map(function (link) {
+            return (
+              <Link key={link.label} href={link.href} className="px-gutter-sm py-2 rounded-sm font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
       </div>
     </header>
   );
