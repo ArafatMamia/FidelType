@@ -1,5 +1,5 @@
 /* FidelType website language.
- * The user picks English or Amharic text for the site on language.html.
+ * The user picks English or Amharic text for the site on index.html.
  * The choice is saved in localStorage as "fidelUiLang".
  * The lesson content stays in the lesson language (fidelLang).
  */
@@ -21,6 +21,42 @@
     'Amharic Tutor': 'የአማርኛ ማስተማሪያ',
     'All games': 'ሁሉም ጨዋታዎች',
     'Typing Games': 'የመተየብ ጨዋታዎች',
+    '3 games · 30 minutes each': '3 ጨዋታዎች · አንዳንዱ 30 ደቂቃ',
+    'Play Bubbles, Clouds and Wordtris. Each game opens in its own page and runs for 30 minutes.':
+      'ቡብል፣ ደመና እና ወርድትሪስ ይጫወቱ። እያንዳንዱ ጨዋታ በራሱ ገጽ ይከፈታል፣ 30 ደቂቃ ይቆያል።',
+    'Play Bubbles': 'ቡብል ይጫወቱ',
+    'Play Clouds': 'ደመና ይጫወቱ',
+    'Play Wordtris': 'ወርድትሪስ ይጫወቱ',
+    'Reflex': 'ምላሽ',
+    'Sky practice': 'የሰማይ ልምምድ',
+    'Speed and reflex': 'ፍጥነትና ምላሽ',
+    '30 min': '30 ደቂቃ',
+    'Bubbles (ፊደል አረፋ)': 'ቡብል (ፊደል አረፋ)',
+    'Clouds (የደመና ጨዋታ)': 'ደመና (የደመና ጨዋታ)',
+    'Wordtris (የቃላት ጨዋታ)': 'ወርድትሪስ (የቃላት ጨዋታ)',
+    'Type the GeezIME key sequence before a bubble reaches the bottom line.':
+      'የጊዝIME ቁልፍ ቅደም ተከተል ኮሮጆው ከመድረሱ በፊት ይጻፉ።',
+    'Fidel clouds drift in at random times. Type each one before it leaves the sky.':
+      'የፊደል ደመናዎች በየጊዜው ይመጣሉ። ከሰማይ ከመውጣታቸው በፊት እያንዳንዱን ይጻፉ።',
+    'Amharic words fall in at random times. Type each one before it leaves the screen.':
+      'የአማርኛ ቃላት በየጊዜው ይወርዳሉ። ከማያ ከመውጣታቸው በፊት እያንዳንዱን ይጻፉ።',
+    'Typing Speed Test': 'የመተየብ ፍጥነት ፈተና',
+    'Amharic · 10 passages': 'አማርኛ · 10 ጽሑፎች',
+    'Type against the clock and see your speed and accuracy after every run.':
+      'በሰዓት ይጻፉ፤ ከየሩጫው በኋላ ፍጥነትዎንና ትክክለኛነትዎን ይመልከቱ።',
+    '1 min': '1 ደቂቃ',
+    '3 min': '3 ደቂቃ',
+    '5 min': '5 ደቂቃ',
+    'Time remaining': 'የቀረ ጊዜ',
+    'Live speed': 'የአሁኑ ፍጥነት',
+    'Keystrokes': 'የተጫኑ ቁልፎች',
+    'Click anywhere on the page and start typing to run the clock.':
+      'በገጹ ላይ ተጭነው መጻፍ ይጀምሩ፤ ሰዓቱ ይጀምራል።',
+    'WPM': 'ቃላት/ደቂቃ',
+    'Platform': 'መድረክ',
+    'Languages': 'ቋንቋዎች',
+    'A modern multilingual typing academy for mastering Amharic, English, and Afaan Oromoo.':
+      'ዘመናዊ ብዙ ቋንቋ የመተየብ አካዳሚ፤ አማርኛ፣ እንግሊዝኛ እና አፋን ኦሮሞ ለመማር።',
     'Pick a game. Each game opens in its own page and runs for 30 minutes.':
       'ጨዋታ ይምረጡ። እያንዳንዱ ጨዋታ በራሱ ገጽ ይከፈታል፣ 30 ደቂቃ ይቆያል።',
     'Start Game': 'ጨዋታ ይጀምሩ',
@@ -126,7 +162,16 @@
     var plain = String(text).replace(/\s+/g, ' ').trim();
     if (!plain) return text;
     var am = AM[plain];
-    if (!am) return text;
+    if (!am) {
+      // Text with a number in it. The number stays as it is.
+      var m = plain.match(/^Word (\d+) of (\d+)$/);
+      if (m) am = '\u1243\u120B\u1275 ' + m[1] + ' \u12A8 ' + m[2];
+      var p = plain.match(/^Personal best: (\d+) WPM$/);
+      if (!am && p) am = '\u12E8\u130D\u120D \u121D\u122D\u1325\u1366 ' + p[1] + ' \u1243\u120B\u1275/\u12F0\u1242\u1243';
+      var w = plain.match(/^(\d+) WPM$/);
+      if (!am && w) am = w[1] + ' \u1243\u120B\u1275/\u12F0\u1242\u1243';
+      if (!am) return text;
+    }
     var lead = String(text).match(/^\s*/)[0];
     var tail = String(text).match(/\s*$/)[0];
     return lead + am + tail;
@@ -141,7 +186,9 @@
     for (var i = 0; i < nodes.length; i++) {
       var parent = nodes[i].parentNode;
       if (parent && (parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE')) continue;
-      nodes[i].nodeValue = swap(nodes[i].nodeValue);
+      if (parent && parent.nodeType === 1 && parent.closest('.material-symbols-outlined')) continue;
+      var next = swap(nodes[i].nodeValue);
+      if (next !== nodes[i].nodeValue) nodes[i].nodeValue = next;
     }
   }
 
@@ -150,6 +197,7 @@
     document.documentElement.lang = 'am';
     walk(document.querySelector('header'));
     walk(document.querySelector('main'));
+    walk(document.querySelector('footer'));
     document.querySelectorAll('button, .level-btn, [data-ui]').forEach(function (el) {
       walk(el);
     });

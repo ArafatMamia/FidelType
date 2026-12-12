@@ -29,7 +29,7 @@ export default function SpeedTestPage() {
   useEffect(function () {
     if (typeof window === 'undefined') return;
     if (!window.localStorage.getItem('fidelLang')) {
-      window.location.replace('/language.html?next=' + encodeURIComponent(window.location.pathname));
+      window.location.replace('/index.html?next=' + encodeURIComponent(window.location.pathname));
     }
   }, []);
   const [passage, setPassage] = useState(0);
@@ -126,11 +126,20 @@ export default function SpeedTestPage() {
   }, [KS]);
 
   return (
-    <main className="flex-1 max-w-[1200px] w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
-      <section className="flex flex-wrap items-center justify-between gap-gutter-md">
-        <div className="flex flex-wrap items-center gap-gutter-md">
-          <h1 className="font-headline text-headline-lg text-light-on-surface">Timed Speed Test</h1>
-          <div className="inline-flex items-center p-1 rounded bg-light-surface-container border border-light-outline-variant gap-1">
+    <main className="flex-1 max-w-[1200px] w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <section className="flex flex-col gap-gutter-md">
+        <div className="inline-flex items-center gap-gutter-sm self-start px-3 py-1.5 rounded-full bg-emerald-tint border border-light-outline-variant">
+          <span className="inline-block w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+          <span className="font-label text-label-sm text-light-primary">Amharic · 10 passages</span>
+        </div>
+        <div className="flex flex-col gap-gutter-xs max-w-2xl">
+          <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface">Typing Speed Test</h1>
+          <p className="font-body text-body-lg text-light-on-surface-variant text-balance">
+            Type against the clock and see your speed and accuracy after every run.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div className="inline-flex items-center p-1 rounded-md bg-light-surface-container border border-light-outline-variant gap-1">
             {DURATIONS.map(function (sec) {
               const active = duration === sec;
               return (
@@ -143,14 +152,13 @@ export default function SpeedTestPage() {
                     (active ? 'bg-light-surface-container-lowest text-light-primary' : 'text-light-on-surface-variant hover:text-light-on-surface')
                   }
                 >
-                  {sec / 60} min
+                  {sec / 60 + ' min'}
                 </button>
               );
             })}
           </div>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-gutter-sm">
+          <div className="flex flex-wrap items-center gap-gutter-sm">
           <select
             aria-label="Select passage"
             value={passage}
@@ -173,10 +181,11 @@ export default function SpeedTestPage() {
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
             Restart
           </button>
+          </div>
         </div>
       </section>
 
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-gutter-md tabular-nums">
+          <section className="grid grid-cols-2 md:grid-cols-4 gap-gutter-md tabular-nums">
         {[
           { label: 'Time remaining', value: clock(remaining), tone: 'text-light-primary' },
           { label: 'Live speed', value: wpm + ' WPM', tone: 'text-light-on-surface' },
@@ -184,19 +193,19 @@ export default function SpeedTestPage() {
           { label: 'Keystrokes', value: idx + ' / ' + done.errors + ' err', tone: 'text-light-on-surface' },
         ].map(function (m) {
           return (
-            <div key={m.label} className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+            <div key={m.label} className="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-1 shadow-sm">
               <span className="font-label text-label-md text-light-on-surface-variant">{m.label}</span>
-              <span className={'font-mono text-display-lg ' + m.tone}>{m.value}</span>
+              <span className={'font-mono text-headline-md ' + m.tone}>{m.value}</span>
             </div>
           );
         })}
       </section>
 
-      <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+      <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
         <div className="flex items-center justify-between border-b border-light-surface-container pb-gutter-sm">
           <span className="font-headline text-title-md text-light-on-surface">{passages[passage].title}</span>
           <span className="font-label text-label-md text-light-on-surface-variant">
-            Word {Math.min(doneWords + 1, totalWords)} of {totalWords}
+            {'Word ' + Math.min(doneWords + 1, totalWords) + ' of ' + totalWords}
           </span>
         </div>
 

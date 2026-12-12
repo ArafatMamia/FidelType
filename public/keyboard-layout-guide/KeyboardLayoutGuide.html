@@ -11,8 +11,8 @@
     .material-symbols-outlined.text-\[18px\] { font-size: 18px; }
     .material-symbols-outlined.text-\[16px\] { font-size: 16px; }
     html { overflow-y: scroll; }
-    body { font-family: 'Geist', 'Noto Sans Ethiopic', sans-serif; }
-    .font-ethiopic { font-family: 'Noto Sans Ethiopic', 'Geist', sans-serif; }
+    body { font-family: 'Spline Sans', 'Noto Sans Ethiopic', sans-serif; }
+    .font-ethiopic { font-family: 'Sora', 'Noto Sans Ethiopic', sans-serif; }
   </style>
   <script src="../lang-gate.js"></script>
   <script>(function(){try{var l=localStorage.getItem("fidelLang");if(l&&l!=="am")document.documentElement.classList.add("nonam");}catch(e){}})();</script>
@@ -21,7 +21,7 @@
     html:not(.nonam) .qwerty-only { display: none !important; }
   </style>
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#00337F">
+  <meta name="theme-color" content="#006948">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="FidelType">
@@ -34,16 +34,16 @@
     <!-- Shared Top App Shell -->
     <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
-        <a href="../index.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
-          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-ethiopic text-title-lg font-bold">ፊ</div>
-          <div class="flex flex-col">
-            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">FidelType</span>
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant leading-tight">Amharic Tutor</span>
+        <a href="../coursemap.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-ethiopic text-title-lg font-bold">አ</div>
+          <div class="flex items-baseline gap-1.5">
+            <span data-design-text-token="title-md" class="font-headline text-title-lg text-light-on-surface leading-tight">FidelType</span>
+            <span class="font-label text-label-sm text-light-primary leading-tight">Academy</span>
           </div>
         </a>
 
         <nav aria-label="Primary workspaces" class="hidden md:flex items-center p-1 rounded-md bg-light-surface-container border border-light-outline-variant gap-1" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
-          <a href="../index.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
+          <a href="../coursemap.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
             <span data-design-text-token="label-lg">Course Map</span>
           </a><a href="/speed-test" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded text-light-on-surface-variant font-body text-label-lg hover:text-light-on-surface transition-colors duration-keystroke">
@@ -66,7 +66,7 @@
               <span data-design-text-token="label-md">Native</span>
             </button>
           </div>
-          <a href="../language.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors">
+          <a href="../index.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
             <span>Change language</span>
           </a>
@@ -303,4 +303,5 @@
 
 
   <script src="../ui-lang.js"></script>
+<script src="/site-footer.js" defer></script>
 </body></html>

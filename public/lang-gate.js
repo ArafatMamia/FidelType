@@ -2,7 +2,7 @@
   var lang = localStorage.getItem('fidelLang');
   if (!lang) {
     var next = location.pathname + location.search;
-    location.replace('/language.html?next=' + encodeURIComponent(next));
+    location.replace('/index.html?next=' + encodeURIComponent(next));
     return;
   }
   // These pages contain Amharic-only practice content.

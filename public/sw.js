@@ -1,9 +1,9 @@
 /* FidelType service worker. */
-const CACHE = 'fideltypes-v4';
+const CACHE = 'fideltypes-v5';
 const SHELL = [
   '/',
   '/index.html',
-  '/language.html',
+  '/index.html',
   '/manifest.json',
   '/ui-lang.js',
   '/lang-gate.js'
@@ -51,16 +51,21 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
+  // Show the cached file at once, then fetch a new copy for the next visit.
   event.respondWith(
     caches.match(req).then(function (cached) {
-      if (cached) return cached;
-      return fetch(req).then(function (res) {
+      var fresh = fetch(req).then(function (res) {
         if (res && res.status === 200) {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { c.put(req, copy); });
         }
         return res;
-      }).catch(function () { return cached; });
+      });
+      if (cached) {
+        fresh.catch(function () { /* offline */ });
+        return cached;
+      }
+      return fresh.catch(function () { return cached; });
     })
   );
 });
