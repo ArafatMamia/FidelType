@@ -7,7 +7,7 @@ const games = [
     tag: 'Reflex',
     meta: '30 min',
     title: 'Bubbles (ፊደል አረፋ)',
-    note: 'Type the GeezIME key sequence before a bubble reaches the bottom line.',
+    note: 'Type the word in each bubble before it leaves the water.',
     cta: 'Play Bubbles',
   },
   {

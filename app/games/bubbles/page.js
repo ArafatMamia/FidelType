@@ -14,7 +14,7 @@ export default function BubblesPage() {
           </Link>
           <h1 className="font-headline text-headline-lg text-light-on-surface">Bubbles (ፊደል አረፋ)</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Fidel characters rise in water. Type the key under a bubble before it leaves the top.
+            Words rise in water. Type each word before its bubble leaves the top.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-gutter-sm">

@@ -1,4 +1,4 @@
-/* Bubbles: Fidel characters rise in water. Canvas + requestAnimationFrame. */
+/* Bubbles: words rise in water. Type each word before its bubble reaches the top. */
 (function () {
   'use strict';
   window.FidelGames = window.FidelGames || {};
@@ -21,25 +21,21 @@
     var lives = 3;
     var flash = 0;
     var over = false;
-    var spawnIn = 0.4;
+    var spawnIn = 0.6;
     var W = 800, H = 400;
 
-    // One character pool: all Fidel orders for Amharic, letters otherwise.
-    var pool;
-    if (lang === 'am') {
-      pool = Object.keys(GEEZ.keymap || {}).filter(function (c) {
-        var code = c.charCodeAt(0);
-        return code >= 0x1200 && code <= 0x135F; // Ethiopic letters only
-      });
-    } else {
-      pool = 'abcdefghijklmnopqrstuvwxyz'.split('');
-    }
-    if (!pool.length) pool = ['\u1260', '\u1208', '\u1218'];
+    // Word pool: 500 words for each language. Short words only, so they fit a bubble.
+    var pool = (GEEZ.words || []).filter(function (w) {
+      return typeof w === 'string' && w.length >= 2 && w.length <= 7;
+    });
+    if (!pool.length) pool = ['ሰላም', 'ቤት', 'ውሃ'];
     var used = {};
+    var spawnCount = 0;
 
     function font(size, weight) {
       return (weight || 700) + ' ' + size + 'px "Noto Sans Ethiopic", "Nyala", Geist, sans-serif';
     }
+
     function hudTick() {
       hud.set({
         score: score.score,
@@ -51,25 +47,36 @@
       });
     }
 
+    function radiusFor(word) {
+      return Math.min(96, Math.max(38, word.length * 11 + 16));
+    }
+
     function spawn() {
-      var free = pool.filter(function (c) { return !used[c]; });
+      var free = pool.filter(function (w) { return !used[w]; });
       if (!free.length) return;
-      var ch = FTE.pick(free);
-      used[ch] = true;
-      var r = FTE.rand(32, 44);
+      var word = FTE.pick(free);
+      used[word] = true;
+      var r = radiusFor(word);
+      // Spread spawns across lanes, so two words rarely share the same column.
+      var lanes = Math.max(2, Math.min(4, Math.floor(W / (2 * r + 24))));
+      var lane = spawnCount++ % lanes;
+      var laneW = W / lanes;
+      var minX = Math.max(r + 12, lane * laneW + r + 8);
+      var maxX = Math.max(minX + 1, (lane + 1) * laneW - r - 8);
+      var x = FTE.rand(minX, maxX);
       items.push({
-        char: ch,
-        x: FTE.rand(r + 16, Math.max(r + 40, W - r - 16)),
+        word: word,
+        typed: 0,
+        x: x,
         y: H + r + FTE.rand(0, 40),
         r: r,
-        vy: FTE.rand(26, 44),
+        vy: FTE.rand(22, 38),
         phase: FTE.rand(0, Math.PI * 2),
-        sway: FTE.rand(8, 22),
-        pop: 0
+        sway: FTE.rand(8, 22)
       });
     }
 
-    function endGame(reason) {
+    function endGame() {
       if (over) return;
       over = true;
       sound.gameover();
@@ -81,19 +88,29 @@
       geez: GEEZ,
       onChar: function (ch) {
         if (over || engine.paused || engine.finished) return;
+        // Words already started come first, then the bubble nearest the top.
         var hit = null;
         for (var i = 0; i < items.length; i++) {
-          if (items[i].char === ch && (!hit || items[i].y < hit.y)) hit = items[i];
+          var it = items[i];
+          if (it.word.charAt(it.typed) !== ch) continue;
+          if (!hit) { hit = it; continue; }
+          if (it.typed > hit.typed || (it.typed === hit.typed && it.y < hit.y)) hit = it;
         }
         if (hit) {
-          used[hit.char] = false;
-          particles.burst(hit.x, hit.y, 26, {
-            colors: ['#FFFFFF', '#9FC5FF', '#1F6FEB'],
-            min: 40, max: 230, gravity: 60, lifeMin: 0.3, lifeMax: 0.75
-          });
-          items.splice(items.indexOf(hit), 1);
-          particles.text(hit.x, hit.y - hit.r, '+' + score.hit(100), '#146C43');
-          sound.burst();
+          hit.typed++;
+          if (hit.typed >= hit.word.length) {
+            particles.burst(hit.x, hit.y, 26, {
+              colors: ['#FFFFFF', '#9FC5FF', '#1F6FEB'],
+              min: 40, max: 230, gravity: 60, lifeMin: 0.3, lifeMax: 0.75
+            });
+            particles.text(hit.x, hit.y - hit.r, '+' + score.hit(150), '#146C43');
+            used[hit.word] = false;
+            items.splice(items.indexOf(hit), 1);
+            sound.burst();
+          } else {
+            score.hit(15);
+            sound.correct();
+          }
         } else {
           score.error();
           flash = 0.4;
@@ -117,9 +134,9 @@
       if (over || engine.finished) return;
 
       spawnIn -= dt;
-      if (spawnIn <= 0 && items.length < 12) {
+      if (spawnIn <= 0 && items.length < 6) {
         spawn();
-        spawnIn = FTE.rand(0.62, 1.15) * d.spawnScale;
+        spawnIn = FTE.rand(1.0, 1.8) * d.spawnScale;
       }
 
       for (var i = items.length - 1; i >= 0; i--) {
@@ -129,14 +146,14 @@
         if (it.x < it.r) it.x = it.r;
         if (it.x > W - it.r) it.x = W - it.r;
         if (it.y + it.r < 0) {
-          used[it.char] = false;
+          used[it.word] = false;
           items.splice(i, 1);
           score.miss();
           lives--;
           flash = 0.5;
           sound.wrong();
           hudTick();
-          if (lives <= 0) endGame('lives');
+          if (lives <= 0) endGame();
         }
       }
     }
@@ -178,7 +195,6 @@
         ctx.fill();
       }
 
-      // Bubbles
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
         var rad = ctx.createRadialGradient(it.x - it.r * 0.35, it.y - it.r * 0.4, it.r * 0.15, it.x, it.y, it.r);
@@ -189,20 +205,35 @@
         ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
         ctx.fillStyle = rad;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(230,245,255,0.9)';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = it.typed ? 'rgba(140,255,190,0.95)' : 'rgba(230,245,255,0.9)';
+        ctx.lineWidth = it.typed ? 3 : 2;
         ctx.stroke();
 
-        ctx.fillStyle = '#052A4D';
-        ctx.font = font(Math.round(it.r * 0.95));
+        // Fit the word inside the bubble.
+        var size = Math.min(24, Math.max(11, Math.floor((it.r * 1.62) / it.word.length)));
+        ctx.font = font(size);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(it.char, it.x, it.y - 4);
+        var full = it.word;
+        var done = full.slice(0, it.typed);
+        var rest = full.slice(it.typed);
+        var totalW = ctx.measureText(full).width;
+        var startX = it.x - totalW / 2;
+        ctx.textAlign = 'left';
+        if (done) {
+          ctx.fillStyle = '#0B7A46';
+          ctx.fillText(done, startX, it.y - 2);
+        }
+        ctx.fillStyle = '#052A4D';
+        ctx.fillText(rest, startX + ctx.measureText(done).width, it.y - 2);
 
-        var seq = (GEEZ.keymap && GEEZ.keymap[it.char]) ? GEEZ.keymap[it.char].join('') : it.char;
-        ctx.fillStyle = 'rgba(5,42,77,0.8)';
-        ctx.font = '600 12px "Geist Mono", monospace';
-        ctx.fillText(seq.toUpperCase(), it.x, it.y + it.r * 0.62);
+        // Key hint for the next character.
+        var nextCh = full.charAt(it.typed);
+        var seq = (GEEZ.keymap && GEEZ.keymap[nextCh]) ? GEEZ.keymap[nextCh].join('') : nextCh;
+        ctx.fillStyle = 'rgba(5,42,77,0.75)';
+        ctx.font = '600 11px "Geist Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(seq.toUpperCase(), it.x, it.y + Math.max(12, size * 0.72));
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
       }
@@ -227,7 +258,7 @@
         ctx.fillText(title, w / 2, h / 2 - 8);
         ctx.font = '500 15px Geist, sans-serif';
         ctx.fillStyle = '#CFE3FF';
-        var sub = 'Press Start, then type the key shown under each bubble.';
+        var sub = 'Press Start, then type each word before its bubble leaves the water.';
         if (over) sub = 'Lives are gone. Press Restart to play again.';
         else if (engine.finished) sub = 'Final score: ' + score.score + '  ·  Accuracy: ' + score.accuracy() + '%';
         else if (engine.paused) sub = 'Press Resume to go on.';
@@ -271,10 +302,11 @@
       H = engine.height;
       items = [];
       used = {};
+      spawnCount = 0;
       lives = 3;
       flash = 0;
       over = false;
-      spawnIn = 0.3;
+      spawnIn = 0.4;
       score.reset();
       particles.clear();
       anim.clear();

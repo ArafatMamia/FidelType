@@ -34,8 +34,10 @@
     'Bubbles (ፊደል አረፋ)': 'ቡብል (ፊደል አረፋ)',
     'Clouds (የደመና ጨዋታ)': 'ደመና (የደመና ጨዋታ)',
     'Wordtris (የቃላት ጨዋታ)': 'ወርድትሪስ (የቃላት ጨዋታ)',
-    'Type the GeezIME key sequence before a bubble reaches the bottom line.':
-      'የጊዝIME ቁልፍ ቅደም ተከተል ኮሮጆው ከመድረሱ በፊት ይጻፉ።',
+    'Type the word in each bubble before it leaves the water.':
+      'በየእረፋው ያለውን ቃል ከውኃው ከመውጣቱ በፊት ይጻፉ።',
+    'Type each word before its bubble leaves the top.':
+      'እያንዳንዱን ቃል እረፋው ከላይ ከመውጣቱ በፊት ይጻፉ።',
     'Fidel clouds drift in at random times. Type each one before it leaves the sky.':
       'የፊደል ደመናዎች በየጊዜው ይመጣሉ። ከሰማይ ከመውጣታቸው በፊት እያንዳንዱን ይጻፉ።',
     'Amharic words fall in at random times. Type each one before it leaves the screen.':
